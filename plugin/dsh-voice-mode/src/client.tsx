@@ -1198,6 +1198,12 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
   const listeners = new Set<(b: { active: string | null; ui: VoiceUiState }) => void>()
   const audioListeners = new Set<(frame: TtsChunkFrame) => void>()
   let source: EventSource | null = null
+  /** SSE 自愈：重建计时器 / 连续失败次数（清零见 open 监听）。 */
+  let sseReviveTimer: ReturnType<typeof setTimeout> | null = null
+  let sseReviveAttempt = 0
+  /** 本次连接是从「断连」恢复回来的（open 时置位、首帧 mode 消费后清零）：
+   *  用来区分「宿主让出会话」到底是别的标签页接管、还是断线期间被让出。 */
+  let sseRecoveredFromDrop = false
   /** playing 从 true→false 的墙钟时刻（回声尾音宽限起点，见 ECHO_TAIL_MS）。 */
   let playingEndAt = 0
   /** 批 5 / ADR-0008 Phase 1：backchannel 让位窗口截止时间戳（ms）。
@@ -1444,6 +1450,32 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
   }
 
   // 页面加载即订阅广播（EventSource 自带断线重连，Q16）。
+  /**
+   * SSE 自愈重连（Issue：状态同步断连后永久失联）。
+   *
+   * 规范里 EventSource 只在「连接失败」时自动重试；一旦收到非 200（网关 502/504/429 之类）
+   * 或非 text/event-stream 响应，浏览器把 readyState 置 CLOSED 后**永久放弃**，不会再有
+   * 任何重试。此时本页收不到 mode/turn/audio，而宿主在 owner tab 断流 8s 后会把语音会话
+   * 让出（active=null）——页面却仍停在「聆听中」，点麦克风等于对着已清空的会话发 toggle，
+   * 表现为「绿条在、不识别、不发送」的无头故障（用户只能刷新页面自救）。
+   * 这里本端接管重连：指数退避（1.5s→12s 封顶），连上即清零。
+   */
+  const scheduleSseRevive = (delayMs: number): void => {
+    if (sseReviveTimer !== null) return
+    sseReviveTimer = setTimeout(() => {
+      sseReviveTimer = null
+      // 浏览器自己的重连已经成功了：不动它。
+      if (source !== null && source.readyState === 1) return
+      try {
+        source?.close()
+      } catch {
+        // 已关闭
+      }
+      source = null
+      sseReviveAttempt += 1
+      connect()
+    }, delayMs)
+  }
   const connect = (): void => {
     if (source) return
     source = new EventSource(`${location.origin}${basePath}/stream?tabId=${encodeURIComponent(TAB_ID)}`)
@@ -1464,8 +1496,15 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
       // Issue #15 批 7：重连成功清除断连提示（首次连接时 sseDown 恒 false，no-op）。
       if (ui.sseDown) {
         ui.sseDown = false
+        sseRecoveredFromDrop = true // 供首帧 mode 区分「断线被让出」与「别的标签页接管」
         notify()
       }
+      // 连上了：撤掉自愈计时器、退避计数归零（下次断线重新从 1.5s 起）。
+      if (sseReviveTimer !== null) {
+        clearTimeout(sseReviveTimer)
+        sseReviveTimer = null
+      }
+      sseReviveAttempt = 0
       // host 重启会丢焦点：重连后补报（首次连接时 focusedSessionId 多为 null，no-op）。
       if (focusedSessionId && (typeof document === 'undefined' || document.visibilityState === 'visible')) {
         postFocus(focusedSessionId)
@@ -1520,6 +1559,16 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
         ui.sseDown = true
         notify()
       }
+      // 自动重连只在 CONNECTING(0) 态可信；CLOSED(2) 是终态（规范明确不再重试）→ 本端
+      // 必须自己重建，否则就是上面 scheduleSseRevive 注释里的永久失联。CONNECTING 也可能
+      // 是浏览器在退避里干等（后台标签页定时器被节流），给 20s 兜底看门狗防僵死。
+      const closed = source?.readyState === 2
+      if (closed && sseReviveTimer !== null) {
+        // 之前按 CONNECTING 排了 20s 看门狗，如今已是终态：别干等，按终态退避立刻重排。
+        clearTimeout(sseReviveTimer)
+        sseReviveTimer = null
+      }
+      scheduleSseRevive(closed ? Math.min(1500 * 2 ** Math.min(sseReviveAttempt, 3), 12_000) : 20_000)
     })
     source.addEventListener('mode', (e: MessageEvent<string>) => {
       try {
@@ -1547,8 +1596,13 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
           // P1-5：跨会话让出/抢占时清空未完成的埋点链。
           resetTelemetry()
           if (active !== null) busApi.setNotice(t('tabPreemptedNotice'))
-          else notify()
+          else if (sseRecoveredFromDrop) {
+            // 宿主已把会话让出（断流 8s 宽限超时），本页却还在「聆听中」——不解释的话
+            // 用户只会觉得「点了麦克风没反应」。明确告知已退出、需重新点击。
+            busApi.setNotice(t('statusLostNotice'))
+          } else notify()
         }
+        sseRecoveredFromDrop = false // mode 是重连首帧，消费一次即止
       } catch {
         // ignore malformed frame
       }
@@ -1999,6 +2053,9 @@ function createVoiceBus(basePath: string = BASE_PATH, ctx?: any, replayLimits?: 
     if (typeof document.hidden === 'boolean' && document.hidden) return
     if (heldFrames.length > 0 && (!backchannelHoldUntil || Date.now() >= backchannelHoldUntil)) flushHeldFrames(true)
     engine.recoverIfSuspended()
+    // 后台标签页被挂起/网络切换常把 EventSource 打到 CLOSED 终态（且定时器被节流）：
+    // 回到可见就先确认连接，已死则立即重建——用户切回来点麦克风才有反应。
+    if (source !== null && source.readyState === 2) scheduleSseRevive(0)
   }
   try {
     document.addEventListener?.('visibilitychange', onVisibilityChange)

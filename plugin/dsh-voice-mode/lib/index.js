@@ -1,4 +1,4 @@
-globalThis.__DSHVM_BUILD_TAG__ = "04dd0ad";
+globalThis.__DSHVM_BUILD_TAG__ = "57597c3";
 
 // src/index.ts
 import z2 from "@deepseek-ai/schemastery";
@@ -3663,6 +3663,7 @@ var en = {
   partialFail: "Live captions temporarily unavailable (recognition channel error, retrying)",
   detectFail: "Break-in detection temporarily unavailable (detect channel error, retrying)",
   sseReconnect: "State sync disconnected, reconnecting\u2026",
+  statusLostNotice: "Voice mode was closed by the host while state sync was down: click the mic again",
   diagCopy: "Copy diagnostics",
   diagCopied: "Diagnostics copied",
   diagCopyFailed: "Copy failed (clipboard rejected by browser)",

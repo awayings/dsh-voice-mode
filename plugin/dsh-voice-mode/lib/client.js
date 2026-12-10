@@ -1,4 +1,4 @@
-globalThis.__DSHVM_BUILD_TAG__ = "04dd0ad";
+globalThis.__DSHVM_BUILD_TAG__ = "57597c3";
 window.__ModuleLoader__.load({ id: "dsh-voice-mode", factory: (require) => {
 var module = { exports: {} }; var exports = module.exports;
 "use strict";
@@ -2324,6 +2324,7 @@ var zh = {
   partialFail: "\u5B9E\u65F6\u5B57\u5E55\u6682\u65F6\u4E0D\u53EF\u7528\uFF08\u8BC6\u522B\u901A\u9053\u5F02\u5E38\uFF0C\u91CD\u8BD5\u4E2D\uFF09",
   detectFail: "\u6253\u65AD\u68C0\u6D4B\u6682\u65F6\u4E0D\u53EF\u7528\uFF08\u68C0\u6D4B\u901A\u9053\u5F02\u5E38\uFF0C\u91CD\u8BD5\u4E2D\uFF09",
   sseReconnect: "\u72B6\u6001\u540C\u6B65\u65AD\u8FDE\uFF0C\u91CD\u8FDE\u4E2D\u2026",
+  statusLostNotice: "\u72B6\u6001\u540C\u6B65\u65AD\u5F00\u671F\u95F4\u5BBF\u4E3B\u5DF2\u9000\u51FA\u8BED\u97F3\u6A21\u5F0F\uFF1A\u8BF7\u91CD\u65B0\u70B9\u9EA6\u514B\u98CE",
   diagCopy: "\u590D\u5236\u8BCA\u65AD",
   diagCopied: "\u8BCA\u65AD\u4FE1\u606F\u5DF2\u590D\u5236",
   diagCopyFailed: "\u590D\u5236\u5931\u8D25\uFF08\u6D4F\u89C8\u5668\u62D2\u7EDD\u4E86\u526A\u8D34\u677F\uFF09",
@@ -2764,6 +2765,7 @@ var en = {
   partialFail: "Live captions temporarily unavailable (recognition channel error, retrying)",
   detectFail: "Break-in detection temporarily unavailable (detect channel error, retrying)",
   sseReconnect: "State sync disconnected, reconnecting\u2026",
+  statusLostNotice: "Voice mode was closed by the host while state sync was down: click the mic again",
   diagCopy: "Copy diagnostics",
   diagCopied: "Diagnostics copied",
   diagCopyFailed: "Copy failed (clipboard rejected by browser)",
@@ -7933,6 +7935,9 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
   const listeners = /* @__PURE__ */ new Set();
   const audioListeners = /* @__PURE__ */ new Set();
   let source = null;
+  let sseReviveTimer = null;
+  let sseReviveAttempt = 0;
+  let sseRecoveredFromDrop = false;
   let playingEndAt = 0;
   let backchannelHoldUntil = 0;
   const telemetryStages = {};
@@ -8125,6 +8130,20 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
       }
     }
   };
+  const scheduleSseRevive = (delayMs) => {
+    if (sseReviveTimer !== null) return;
+    sseReviveTimer = setTimeout(() => {
+      sseReviveTimer = null;
+      if (source !== null && source.readyState === 1) return;
+      try {
+        source?.close();
+      } catch {
+      }
+      source = null;
+      sseReviveAttempt += 1;
+      connect();
+    }, delayMs);
+  };
   const connect = () => {
     if (source) return;
     source = new EventSource(`${location.origin}${basePath}/stream?tabId=${encodeURIComponent(TAB_ID)}`);
@@ -8138,8 +8157,14 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
       curChunkCount = 0;
       if (ui.sseDown) {
         ui.sseDown = false;
+        sseRecoveredFromDrop = true;
         notify();
       }
+      if (sseReviveTimer !== null) {
+        clearTimeout(sseReviveTimer);
+        sseReviveTimer = null;
+      }
+      sseReviveAttempt = 0;
       if (focusedSessionId && (typeof document === "undefined" || document.visibilityState === "visible")) {
         postFocus(focusedSessionId);
       }
@@ -8181,6 +8206,12 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
         ui.sseDown = true;
         notify();
       }
+      const closed = source?.readyState === 2;
+      if (closed && sseReviveTimer !== null) {
+        clearTimeout(sseReviveTimer);
+        sseReviveTimer = null;
+      }
+      scheduleSseRevive(closed ? Math.min(1500 * 2 ** Math.min(sseReviveAttempt, 3), 12e3) : 2e4);
     });
     source.addEventListener("mode", (e) => {
       try {
@@ -8197,8 +8228,11 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
           doSkipAudio(prev);
           resetTelemetry();
           if (active !== null) busApi.setNotice(t("tabPreemptedNotice"));
-          else notify();
+          else if (sseRecoveredFromDrop) {
+            busApi.setNotice(t("statusLostNotice"));
+          } else notify();
         }
+        sseRecoveredFromDrop = false;
       } catch {
       }
     });
@@ -8525,6 +8559,7 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
     if (typeof document.hidden === "boolean" && document.hidden) return;
     if (heldFrames.length > 0 && (!backchannelHoldUntil || Date.now() >= backchannelHoldUntil)) flushHeldFrames(true);
     engine.recoverIfSuspended();
+    if (source !== null && source.readyState === 2) scheduleSseRevive(0);
   };
   try {
     document.addEventListener?.("visibilitychange", onVisibilityChange);
