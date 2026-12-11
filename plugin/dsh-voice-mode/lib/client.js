@@ -1,4 +1,4 @@
-globalThis.__DSHVM_BUILD_TAG__ = "57597c3";
+globalThis.__DSHVM_BUILD_TAG__ = "b6f1c0c";
 window.__ModuleLoader__.load({ id: "dsh-voice-mode", factory: (require) => {
 var module = { exports: {} }; var exports = module.exports;
 "use strict";
@@ -40,8 +40,8 @@ __export(client_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var React2 = __toESM(require("react"), 1);
-var import_react3 = require("react");
+var React3 = __toESM(require("react"), 1);
+var import_react4 = require("react");
 
 // src/resample.ts
 function resampleLinear(src, srcRate, dstRate) {
@@ -2704,7 +2704,91 @@ var zh = {
   previewEngine: "\u8BD5\u542C\u5931\u8D25\uFF1A\u5F15\u64CE\u672A\u5C31\u7EEA\uFF08\u672C\u5730\u6A21\u578B\u4E0B\u8F7D\u4E2D\u3001\u521D\u59CB\u5316\u5931\u8D25\u6216\u5B50\u8FDB\u7A0B\u5F02\u5E38\uFF09\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u6216\u5728\u8BBE\u7F6E\u9762\u677F\u67E5\u770B TTS \u72B6\u6001",
   previewText: "\u8BD5\u542C\u5931\u8D25\uFF1A\u5408\u6210\u5F15\u64CE\u4EA7\u51FA\u7A7A\u97F3\u9891\uFF08\u97F3\u8272\u4E0E\u8BED\u79CD\u53EF\u80FD\u4E0D\u5339\u914D\uFF09\uFF0C\u8BF7\u66F4\u6362\u97F3\u8272\u6216\u68C0\u67E5\u8BED\u8A00\u8BBE\u7F6E",
   voiceHintChineseVoice: "\u63D0\u793A\uFF1A\u5F53\u524D\u662F\u4E2D\u6587\u97F3\u8272\uFF1B\u82E5\u4E3B\u8981\u7528\u82F1\u6587\u5BF9\u8BDD\uFF0C\u5EFA\u8BAE\u5728\u5217\u8868\u4E2D\u9009\u62E9\u82F1\u6587\u97F3\u8272\uFF08en-\u2026\uFF09\u3002",
-  voiceHintEnglishVoice: "\u63D0\u793A\uFF1A\u5F53\u524D\u662F\u82F1\u6587\u97F3\u8272\uFF0C\u6717\u8BFB\u4E2D\u6587\u56DE\u590D\u6548\u679C\u4E0D\u4F73\uFF1B\u4E2D\u6587\u5BF9\u8BDD\u5EFA\u8BAE\u9009\u62E9\u4E2D\u6587\u97F3\u8272\uFF08zh-\u2026\uFF09\u3002"
+  voiceHintEnglishVoice: "\u63D0\u793A\uFF1A\u5F53\u524D\u662F\u82F1\u6587\u97F3\u8272\uFF0C\u6717\u8BFB\u4E2D\u6587\u56DE\u590D\u6548\u679C\u4E0D\u4F73\uFF1B\u4E2D\u6587\u5BF9\u8BDD\u5EFA\u8BAE\u9009\u62E9\u4E2D\u6587\u97F3\u8272\uFF08zh-\u2026\uFF09\u3002",
+  // ── 试验场（环境噪声 / 串音现场测量页）──
+  benchNav: "\u8BD5\u9A8C\u573A",
+  benchTitle: "\u8BD5\u9A8C\u573A",
+  benchSubtitle: "\u5728\u771F\u5B9E\u573A\u6240\u5F55\u4E00\u6BB5\u58F0\u97F3\uFF0C\u56DE\u653E\u771F\u5B9E\u8BC6\u522B\u94FE\u8DEF\uFF0C\u7528\u6570\u5B57\u5224\u65AD\u73AF\u5883\u566A\u58F0\u4E0E\u4E32\u97F3\u7684\u5F71\u54CD\u3002\u53EA\u6D4B\u91CF\u3001\u4E0D\u6539\u8BC6\u522B\u884C\u4E3A\u3002",
+  benchRefresh: "\u5237\u65B0",
+  benchTabBaseline: "\u566A\u58F0\u57FA\u7EBF",
+  benchHelpTitle: "\u600E\u4E48\u7528\uFF08\u5EFA\u8BAE\u5148\u8BFB\u4E00\u904D\uFF09",
+  benchHelpStep1: "\u586B\u300C\u573A\u6240\u300D\u548C\u300C\u566A\u58F0\u7C7B\u578B\u300D\uFF0C\u4F8B\u5982\u300C\u5BB6\u91CC\u4E66\u623F \xB7 \u5B89\u9759\u300D\u3002\u540C\u4E00\u6761\u7ED3\u8BBA\u81F3\u5C11\u5F55 3 \u6B21\uFF0C\u6362\u65F6\u95F4\u70B9\u518D\u5F55\u4E00\u8F6E\u66F4\u6709\u8BF4\u670D\u529B\u3002",
+  benchHelpStep2: "\u9009\u6837\u672C\u7C7B\u578B\uFF1A\u7EAF\u566A\u58F0\uFF1D\u8FD9\u6BB5\u65F6\u95F4\u6CA1\u4EBA\u8BF4\u8BDD\uFF08\u6D4B\u8BEF\u89E6\u53D1\uFF09\uFF1B\u8BF4\u8BDD\u6837\u672C\uFF1D\u4F60\u6B63\u5E38\u8BF4\u8BDD\uFF08\u6D4B\u51C6\u786E\u7387\uFF0C\u65C1\u8FB9\u5DF2\u5907\u597D\u8DDF\u8BFB\u6587\u672C\uFF0C\u4E0D\u7528\u624B\u6253\uFF09\u3002",
+  benchHelpStep3: "\u70B9\u300C\u5F00\u59CB\u5F55\u97F3\u300D\uFF0C\u8BF4\u5B8C\u518D\u70B9\u300C\u505C\u6B62\u5F55\u97F3\u300D\uFF1B\u5148\u8BD5\u542C\u4E00\u904D\uFF0C\u6CA1\u95EE\u9898\u5C31\u70B9\u300C\u4FDD\u5B58\u5E76\u5206\u6790\u300D\u3002",
+  benchHelpStep4: "\u5206\u6790\u5728\u540E\u53F0\u6309\u5B9E\u65F6\u901F\u5EA6\u56DE\u653E\uFF08\u7EA6\u7B49\u4E8E\u5F55\u97F3\u65F6\u957F\uFF09\uFF0C\u5B8C\u6210\u540E\u8868\u683C\u91CC\u51FA\u73B0\u5B57\u9519\u7387\u4E0E\u5404\u9879\u6B21\u6570\uFF1B\u6362\u573A\u5730\u91CD\u590D\u5373\u53EF\u7D2F\u79EF\u5BF9\u6BD4\u3002",
+  benchHelpMetricTitle: "\u6307\u6807\u542B\u4E49",
+  benchHelpMetricCer: "\u5B57\u9519\u7387\uFF1A\u8BC6\u522B\u6587\u672C\u4E0E\u53C2\u8003\u6587\u672C\u7684\u7F16\u8F91\u8DDD\u79BB \xF7 \u53C2\u8003\u5B57\u6570\u3002\u8D8A\u4F4E\u8D8A\u597D\uFF0C0% \u4E3A\u5B8C\u5168\u6B63\u786E\u3002",
+  benchHelpMetricOnsets: "\u8BED\u97F3\u8D77\u59CB\u6B21\u6570\uFF1A\u6574\u6BB5\u91CC\u88AB\u5224\u4E3A\u300C\u6709\u4EBA\u5F00\u59CB\u8BF4\u8BDD\u300D\u7684\u6B21\u6570\u3002\u7EAF\u566A\u58F0\u6837\u672C\u4E0B\u8FD9\u4E2A\u6570\u5B57\u5C31\u662F\u8BEF\u89E6\u53D1\u6B21\u6570\uFF0C\u8D8A\u5C0F\u8D8A\u597D\u3002",
+  benchHelpMetricEndpoints: "\u7AEF\u70B9\u6B21\u6570\uFF1A\u94FE\u8DEF\u5224\u5B9A\u300C\u8FD9\u53E5\u8BDD\u8BF4\u5B8C\u4E86\u300D\u7684\u6B21\u6570\u3002\u4E2D\u9014\u566A\u58F0\u5E72\u6270\u4F1A\u628A\u4E00\u53E5\u8BDD\u5207\u6210\u591A\u6BB5\uFF0C\u6BB5\u6570\u865A\u9AD8\u8BF4\u660E\u65AD\u53E5\u88AB\u73AF\u5883\u5E26\u504F\u3002",
+  benchHelpMetricRtf: "\u5B9E\u65F6\u7387\uFF1A\u5206\u6790\u8017\u65F6 \xF7 \u97F3\u9891\u65F6\u957F\u30021.0 \u5DE6\u53F3\u8868\u793A\u4E0E\u5B9E\u65F6\u76F8\u5F53\uFF1B\u660E\u663E\u5927\u4E8E 1 \u8BF4\u660E\u56DE\u653E\u671F\u95F4\u673A\u5668\u4E5F\u5728\u5FD9\u522B\u7684\u3002",
+  benchHelpPlanTitle: "\u5EFA\u8BAE\u7684\u91C7\u6837\u65B9\u6848\uFF08\u6BCF\u7C7B\u81F3\u5C11 3 \u6761\uFF09",
+  benchHelpPlanQuiet: "\u5B89\u9759\u623F\u95F4\uFF1A\u57FA\u7EBF\u53C2\u7167\uFF0C\u5176\u5B83\u73AF\u5883\u7684\u5BF9\u7167\u3002",
+  benchHelpPlanTalk: "\u6709\u4EBA\u540C\u65F6\u8BF4\u8BDD\uFF1A\u4E32\u97F3\u573A\u666F\uFF0C\u6700\u5BB9\u6613\u628A\u522B\u4EBA\u7684\u8BDD\u5F55\u8FDB\u6765\u3002",
+  benchHelpPlanMedia: "\u7535\u89C6 / \u97F3\u4E50 / \u64AD\u5BA2\uFF1A\u8FDE\u7EED\u4EBA\u58F0\u80CC\u666F\uFF0C\u8003\u9A8C VAD \u662F\u5426\u88AB\u5E26\u504F\u3002",
+  benchHelpPlanFan: "\u98CE\u6247 / \u7A7A\u8C03 / \u9A6C\u8DEF\uFF1A\u7A33\u6001\u566A\u58F0\uFF0C\u8003\u9A8C\u524D\u7AEF\u662F\u5426\u88AB\u5E95\u566A\u538B\u4F4F\u3002",
+  benchHelpDataDir: "\u6570\u636E\u76EE\u5F55\uFF1A",
+  benchPlaceLabel: "\u573A\u6240",
+  benchPlacePlaceholder: "\u4F8B\u5982\uFF1A\u5BB6\u91CC\u4E66\u623F",
+  benchPlaceUnknown: "\u672A\u547D\u540D\u573A\u6240",
+  benchNoiseLabel: "\u566A\u58F0\u7C7B\u578B",
+  benchNoiseQuiet: "\u5B89\u9759",
+  benchNoiseTalk: "\u6709\u4EBA\u8BF4\u8BDD",
+  benchNoiseMedia: "\u7535\u89C6 / \u97F3\u4E50",
+  benchNoiseFan: "\u98CE\u6247 / \u7A7A\u8C03",
+  benchNoiseOther: "\u5176\u5B83",
+  benchKindLabel: "\u6837\u672C\u7C7B\u578B",
+  benchKindNoise: "\u7EAF\u566A\u58F0\uFF08\u4E0D\u8BF4\u8BDD\uFF09",
+  benchKindSpeech: "\u8BF4\u8BDD\u6837\u672C",
+  benchKindNoiseHint: "\u7EAF\u566A\u58F0\u6837\u672C\uFF1A\u5F55 10~20 \u79D2\u73AF\u5883\u97F3\uFF0C\u5168\u7A0B\u4E0D\u8981\u8BF4\u8BDD\u3002\u7528\u6765\u91CF\u8BEF\u89E6\u53D1\u2014\u2014\u7406\u60F3\u7ED3\u679C\u662F 0 \u6B21\u3002",
+  benchKindSpeechHint: "\u8BF4\u8BDD\u6837\u672C\uFF1A\u4ECE\u4E0B\u65B9\u9009\u4E00\u6761\u8DDF\u8BFB\u6587\u672C\uFF0C\u7167\u7740\u6B63\u5E38\u8BFB\u4E00\u904D\u5373\u53EF\uFF1B\u4FDD\u5B58\u65F6\u81EA\u52A8\u7528\u8FD9\u6BB5\u539F\u6587\u8BA1\u7B97\u5B57\u9519\u7387\u3002\u540C\u4E00\u7EC4\u5BF9\u6BD4\u5C3D\u91CF\u7528\u540C\u4E00\u6761\u3002",
+  benchModeLabel: "\u91C7\u96C6\u53E3\u5F84",
+  benchModeChain: "\u4E0E\u8BED\u97F3\u6A21\u5F0F\u4E00\u81F4",
+  benchModeRaw: "\u539F\u59CB\uFF08\u5168\u90E8\u5173\u95ED\uFF09",
+  benchModeHint: "\u53E3\u5F84\u51B3\u5B9A\u4F60\u6D4B\u7684\u662F\u300C\u8BED\u97F3\u6A21\u5F0F\u5B9E\u9645\u6536\u5230\u7684\u58F0\u97F3\u300D\u8FD8\u662F\u300C\u6D4F\u89C8\u5668\u6CA1\u5904\u7406\u8FC7\u7684\u539F\u59CB\u58F0\u97F3\u300D\u3002\u9ED8\u8BA4\u7528\u4E0E\u8BED\u97F3\u6A21\u5F0F\u4E00\u81F4\u3002",
+  benchReferenceLabel: "\u53C2\u8003\u6587\u672C",
+  benchReferencePlaceholder: "\u628A\u4F60\u8BF4\u7684\u5185\u5BB9\u5199\u5728\u8FD9\u91CC\uFF0C\u7528\u4E8E\u8BA1\u7B97\u5B57\u9519\u7387",
+  benchSampleLabel: "\u8DDF\u8BFB\u6587\u672C",
+  benchSampleNext: "\u6362\u4E00\u6761",
+  benchSampleCustom: "\u81EA\u5B9A\u4E49\u6587\u672C",
+  benchSampleUsePreset: "\u56DE\u5230\u9884\u8BBE",
+  benchSampleTaken: "\u7EA6 {seconds} \u79D2",
+  benchSampleCustomHint: "\u60F3\u8BFB\u81EA\u5DF1\u7684\u6750\u6599\u65F6\u7528\u8FD9\u91CC\uFF1B\u6587\u672C\u4F1A\u539F\u6837\u4F5C\u4E3A\u53C2\u8003\u6587\u672C\u8BA1\u7B97\u5B57\u9519\u7387\u3002",
+  benchSampleChanged: "\u8DDF\u8BFB\u6587\u672C\u5DF2\u5207\u6362\uFF0C\u8BF7\u6309\u65B0\u6587\u672C\u91CD\u65B0\u5F55\u4E00\u904D\u3002",
+  benchNoteLabel: "\u5907\u6CE8",
+  benchNotePlaceholder: "\u4F8B\u5982\uFF1A\u7A7A\u8C03\u5F00\u7740\u4E2D\u6863\uFF0C\u7A97\u6237\u5173\u7740",
+  benchRecordStart: "\u5F00\u59CB\u5F55\u97F3",
+  benchRecordStop: "\u505C\u6B62\u5F55\u97F3",
+  benchRecording: "\u5F55\u97F3\u4E2D",
+  benchDuration: "\u65F6\u957F",
+  benchSaving: "\u4FDD\u5B58\u4E2D\u2026",
+  benchSaveAnalyze: "\u4FDD\u5B58\u5E76\u5206\u6790",
+  benchRerecord: "\u91CD\u5F55",
+  benchTooShort: "\u5F55\u97F3\u592A\u77ED\uFF0C\u5DF2\u4E22\u5F03\u3002\u8BF7\u81F3\u5C11\u5F55\u534A\u79D2\u3002",
+  benchMaxReached: "\u5DF2\u8FBE\u5230\u5355\u6761\u5F55\u97F3\u4E0A\u9650\uFF08120 \u79D2\uFF09\uFF0C\u81EA\u52A8\u505C\u6B62\u5E76\u4FDD\u5B58\u3002",
+  benchMicDenied: "\u9EA6\u514B\u98CE\u88AB\u62D2\u7EDD\uFF1A\u8BF7\u5728\u6D4F\u89C8\u5668\u5730\u5740\u680F\u5141\u8BB8\u9EA6\u514B\u98CE\u6743\u9650\u3002",
+  benchMicUnavailable: "\u9EA6\u514B\u98CE\u4E0D\u53EF\u7528\u6216\u521D\u59CB\u5316\u5931\u8D25\u3002",
+  benchSaveFailed: "\u4FDD\u5B58\u5931\u8D25\uFF1A",
+  benchAnalyzeBusy: "\u5DF2\u6709\u4E00\u6B21\u5206\u6790\u5728\u8FDB\u884C\uFF0C\u8BF7\u7B49\u5B83\u8DD1\u5B8C\u518D\u8BD5\u3002",
+  benchAnalyzeFailed: "\u64CD\u4F5C\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+  benchAnalyzing: "\u5206\u6790\u4E2D",
+  benchAnalyze: "\u5206\u6790",
+  benchReanalyze: "\u91CD\u65B0\u5206\u6790",
+  benchDelete: "\u5220\u9664",
+  benchListTitle: "\u6D4B\u91CF\u8BB0\u5F55",
+  benchEmpty: "\u8FD8\u6CA1\u6709\u8BB0\u5F55\u3002\u5148\u5F55\u4E00\u6761\u5427\u3002",
+  benchSummaryTitle: "\u6309\u573A\u6240\u5BF9\u6BD4",
+  benchSummaryEmpty: "\u8FD8\u6CA1\u6709\u53EF\u5BF9\u6BD4\u7684\u7ED3\u679C\u2014\u2014\u5B8C\u6210\u4E00\u6B21\u5206\u6790\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0\u6C47\u603B\u3002",
+  benchSummaryCount: "\u6761\u6570",
+  benchColTime: "\u65F6\u95F4",
+  benchColPlace: "\u573A\u6240",
+  benchColDuration: "\u65F6\u957F",
+  benchColCer: "\u5B57\u9519\u7387",
+  benchColOnsets: "\u8D77\u59CB\u6B21\u6570",
+  benchColEndpoints: "\u7AEF\u70B9\u6B21\u6570",
+  benchColFirstText: "\u9996\u5B57\u5EF6\u8FDF",
+  benchNoText: "\uFF08\u672A\u8BC6\u522B\u51FA\u6587\u5B57\uFF09",
+  benchNoReference: "\u7F3A\u53C2\u8003\u6587\u672C\uFF0C\u65E0\u6CD5\u7B97\u5B57\u9519\u7387",
+  benchTruncated: "\u4EC5\u5206\u6790\u524D 60 \u79D2"
 };
 var en = {
   stateVoiceMode: "Voice Mode",
@@ -3134,7 +3218,91 @@ var en = {
   previewEngine: "Preview failed: engine not ready (local model downloading, init failed, or worker crashed) \u2014 retry later or check TTS status in settings",
   previewText: "Preview failed: the engine produced empty audio (voice and language may not match) \u2014 pick another voice",
   voiceHintChineseVoice: "Note: this is a Chinese voice. For English replies, pick an English voice (en-\u2026) from the list.",
-  voiceHintEnglishVoice: "Note: this is an English voice and reads Chinese replies poorly. For Chinese conversations, pick a Chinese voice (zh-\u2026)."
+  voiceHintEnglishVoice: "Note: this is an English voice and reads Chinese replies poorly. For Chinese conversations, pick a Chinese voice (zh-\u2026).",
+  // ── Test bench (on-site noise / cross-talk measurement page) ──
+  benchNav: "Test bench",
+  benchTitle: "Test bench",
+  benchSubtitle: "Record real-world audio, replay it through the real recognition chain, and judge background noise and cross-talk with numbers. Measurement only \u2014 recognition behaviour is untouched.",
+  benchRefresh: "Refresh",
+  benchTabBaseline: "Noise baseline",
+  benchHelpTitle: "How to use (read this once)",
+  benchHelpStep1: 'Fill in "Place" and "Noise type", e.g. "home office \xB7 quiet". Record at least 3 takes per conclusion, and another round at a different time of day if you want it to hold.',
+  benchHelpStep2: "Pick the sample type: pure noise = nobody speaks (measures false triggers); speech = you talk normally (measures accuracy \u2014 read-aloud texts are provided, no typing needed).",
+  benchHelpStep3: 'Press "Start recording", speak, then press "Stop recording". Listen back, and if it sounds right press "Save and analyze".',
+  benchHelpStep4: "Analysis replays in the background at real-time speed (about as long as the recording). When it finishes the table shows the error rate and the counts. Repeat in another place to build the comparison.",
+  benchHelpMetricTitle: "What the numbers mean",
+  benchHelpMetricCer: "Error rate: edit distance between the transcript and the reference text, divided by the reference length. Lower is better; 0% is perfect.",
+  benchHelpMetricOnsets: "Speech onsets: how many times the chain decided someone started talking. On a pure-noise sample this is the false-trigger count \u2014 lower is better.",
+  benchHelpMetricEndpoints: "Endpoints: how many times the chain decided a sentence was finished. Background noise in the middle splits one sentence into several; a high count means segmentation is being pushed around.",
+  benchHelpMetricRtf: "Real-time factor: analysis time divided by audio duration. Around 1.0 means it kept up with real time; well above 1 means the machine was busy during replay.",
+  benchHelpPlanTitle: "Suggested sampling plan (at least 3 takes each)",
+  benchHelpPlanQuiet: "Quiet room: the baseline every other environment is compared against.",
+  benchHelpPlanTalk: "Someone talking nearby: cross-talk, the case most likely to capture other people.",
+  benchHelpPlanMedia: "TV / music / podcast: continuous speech in the background, tests whether VAD gets pulled off course.",
+  benchHelpPlanFan: "Fan / air conditioning / traffic: steady noise, tests whether the front end is swamped by the noise floor.",
+  benchHelpDataDir: "Data directory:",
+  benchPlaceLabel: "Place",
+  benchPlacePlaceholder: "e.g. home office",
+  benchPlaceUnknown: "Unnamed place",
+  benchNoiseLabel: "Noise type",
+  benchNoiseQuiet: "Quiet",
+  benchNoiseTalk: "People talking",
+  benchNoiseMedia: "TV / music",
+  benchNoiseFan: "Fan / AC",
+  benchNoiseOther: "Other",
+  benchKindLabel: "Sample type",
+  benchKindNoise: "Pure noise (nobody speaks)",
+  benchKindSpeech: "Speech sample",
+  benchKindNoiseHint: "Pure-noise sample: record 10\u201320 seconds of the room without speaking. This measures false triggers \u2014 the ideal result is 0.",
+  benchKindSpeechHint: "Speech sample: pick one of the read-aloud texts below and read it normally; the original text is used automatically to compute the error rate. Keep the same text for a fair comparison.",
+  benchModeLabel: "Capture profile",
+  benchModeChain: "Same as voice mode",
+  benchModeRaw: "Raw (all processing off)",
+  benchModeHint: 'The profile decides whether you measure what voice mode actually receives or the raw sound the browser has not processed yet. Keep "Same as voice mode" unless you are comparing the two.',
+  benchReferenceLabel: "Reference text",
+  benchReferencePlaceholder: "Type what you said here; it is used to compute the error rate",
+  benchSampleLabel: "Read-aloud text",
+  benchSampleNext: "Another one",
+  benchSampleCustom: "Custom text",
+  benchSampleUsePreset: "Back to presets",
+  benchSampleTaken: "~{seconds}s",
+  benchSampleCustomHint: "Use this to read your own material; the text is used as-is as the reference for the error rate.",
+  benchSampleChanged: "Read-aloud text changed \u2014 record again with the new text.",
+  benchNoteLabel: "Notes",
+  benchNotePlaceholder: "e.g. AC on medium, window closed",
+  benchRecordStart: "Start recording",
+  benchRecordStop: "Stop recording",
+  benchRecording: "Recording",
+  benchDuration: "Duration",
+  benchSaving: "Saving\u2026",
+  benchSaveAnalyze: "Save and analyze",
+  benchRerecord: "Record again",
+  benchTooShort: "Recording too short and discarded \u2014 record at least half a second.",
+  benchMaxReached: "Reached the 120-second limit for one take; stopped and kept it automatically.",
+  benchMicDenied: "Microphone blocked: allow microphone access in the browser address bar.",
+  benchMicUnavailable: "Microphone unavailable or failed to initialize.",
+  benchSaveFailed: "Save failed: ",
+  benchAnalyzeBusy: "Another analysis is already running \u2014 wait for it to finish and retry.",
+  benchAnalyzeFailed: "The operation failed \u2014 please retry.",
+  benchAnalyzing: "Analyzing",
+  benchAnalyze: "Analyze",
+  benchReanalyze: "Analyze again",
+  benchDelete: "Delete",
+  benchListTitle: "Recordings",
+  benchEmpty: "No recordings yet. Record one to start.",
+  benchSummaryTitle: "Compare by place",
+  benchSummaryEmpty: "Nothing to compare yet \u2014 the summary appears here once an analysis finishes.",
+  benchSummaryCount: "Takes",
+  benchColTime: "Time",
+  benchColPlace: "Place",
+  benchColDuration: "Length",
+  benchColCer: "Error rate",
+  benchColOnsets: "Onsets",
+  benchColEndpoints: "Endpoints",
+  benchColFirstText: "First text",
+  benchNoText: "(nothing recognized)",
+  benchNoReference: "no reference text, error rate unavailable",
+  benchTruncated: "first 60 s only"
 };
 var htmlLangIsZh = () => /^zh\b/i.test(
   typeof document !== "undefined" && document.documentElement.lang || (typeof navigator !== "undefined" ? navigator.language : "") || ""
@@ -7091,6 +7259,831 @@ function VoiceSettingsCard({
   ] });
 }
 
+// src/bench-view.tsx
+var React2 = __toESM(require("react"), 1);
+var import_react3 = require("react");
+
+// src/bench-samples.ts
+var BENCH_SAMPLES = [
+  {
+    id: "daily-fillers",
+    title: { zh: "\u65E5\u5E38\u53D9\u8FF0 \xB7 \u8BED\u6C14\u8BCD", en: "Everyday speech \xB7 fillers" },
+    hint: {
+      zh: "\u8FDE\u7EED\u7684\u8BED\u6C14\u8BCD\u548C\u91CD\u590D\u8BCD\uFF08\u55EF\u3001\u7136\u540E\u7136\u540E\uFF09\uFF0C\u770B\u8BC6\u522B\u4F1A\u4E0D\u4F1A\u541E\u5B57\u6216\u81EA\u884C\u5220\u8BCD\u3002",
+      en: "Back-to-back fillers and repeats (um, and-and); watch for dropped or silently removed words."
+    },
+    text: "\u55EF\uFF0C\u4ECA\u5929\u65E9\u4E0A\u7684\u4F1A\u5F00\u5F97\u6709\u70B9\u4E45\uFF0C\u7136\u540E\u7136\u540E\uFF0C\u6211\u5C31\u5148\u53BB\u697C\u4E0B\u4E70\u4E86\u676F\u5496\u5561\uFF0C\u56DE\u6765\u7684\u65F6\u5019\u5DEE\u70B9\u8D70\u9519\u697C\u5C42\uFF0C\u8FD8\u597D\u7535\u68AF\u6CA1\u7B49\u592A\u4E45\u3002"
+  },
+  {
+    id: "tech-mixed",
+    title: { zh: "\u4E2D\u82F1\u6DF7\u8BF4 \xB7 \u672F\u8BED", en: "Mixed Chinese/English \xB7 jargon" },
+    hint: {
+      zh: "\u4E2D\u6587\u53E5\u5B50\u91CC\u5939\u82F1\u6587\u672F\u8BED\u548C\u4EA7\u54C1\u540D\uFF0C\u770B\u82F1\u6587\u8BCD\u662F\u5426\u88AB\u8F6C\u6210\u4E2D\u6587\u6216\u62C6\u9519\u3002",
+      en: "English jargon and product names mid-sentence; check whether they get translated or split."
+    },
+    text: "\u8FD9\u4E2A\u63A5\u53E3\u6211\u4E0B\u5348\u518D\u6D4B\u4E00\u904D\uFF0C\u4E3B\u8981\u770B response \u7684\u5EF6\u8FDF\uFF0C\u7136\u540E\u5728 Chrome \u91CC\u6253\u5F00 DevTools\uFF0C\u786E\u8BA4\u6CA1\u6709\u591A\u4F59\u7684\u8BF7\u6C42\uFF0C\u987A\u4FBF\u628A\u65E5\u5FD7\u4E5F\u5BFC\u51FA\u6765\u3002"
+  },
+  {
+    id: "numbers",
+    title: { zh: "\u6570\u5B57 \xB7 \u91D1\u989D \xB7 \u65F6\u95F4", en: "Numbers \xB7 money \xB7 time" },
+    hint: {
+      zh: "\u8FDE\u7EED\u6570\u5B57\u3001\u91D1\u989D\u4E0E\u65F6\u523B\uFF0C\u6D4B\u9006\u6587\u672C\u5F52\u4E00\u5316\uFF08ITN\uFF09\u4E0E\u540C\u97F3\u6570\u5B57\u3002",
+      en: "Digit strings, amounts and clock times; tests inverse text normalization and homophones."
+    },
+    text: "\u8BA2\u5355\u53F7\u662F\u96F6\u96F6\u4E03\u4E09\u4E8C\u516B\uFF0C\u603B\u4EF7\u4E09\u767E\u56DB\u5341\u4E5D\u5757\u4E5D\u6BDB\uFF0C\u660E\u5929\u4E0B\u5348\u4E09\u70B9\u4E4B\u524D\u9001\u5230\uFF0C\u8BB0\u5F97\u7559\u4EBA\u6536\u8D27\uFF0C\u8C22\u8C22\u554A\uFF0C\u53D1\u7968\u4E5F\u4E00\u8D77\u5BC4\u8FC7\u6765\u3002"
+  },
+  {
+    id: "paragraph",
+    title: { zh: "\u591A\u53E5\u6BB5\u843D \xB7 \u505C\u987F", en: "Paragraph \xB7 pauses" },
+    hint: {
+      zh: "\u4E24\u53E5\u4EE5\u4E0A\u8FDE\u8BFB\u3001\u53E5\u95F4\u6709\u81EA\u7136\u505C\u987F\uFF0C\u6D4B\u7AEF\u70B9\u5207\u5206\u4E0E\u8DE8\u53E5\u62FC\u63A5\u3002",
+      en: "Several sentences with natural pauses; tests endpoint splitting and cross-sentence stitching."
+    },
+    text: "\u5982\u679C\u5468\u672B\u5929\u6C14\u597D\u7684\u8BDD\uFF0C\u6211\u4EEC\u6253\u7B97\u53BB\u57CE\u90CA\u90A3\u4E2A\u6E7F\u5730\u516C\u56ED\u8D70\u8D70\uFF0C\u987A\u4FBF\u5E26\u4E0A\u76F8\u673A\u3002\u4E2D\u5348\u5C31\u5728\u9644\u8FD1\u627E\u5BB6\u5C0F\u9986\u5B50\u968F\u4FBF\u5403\u70B9\uFF0C\u4E0B\u5348\u65E9\u70B9\u56DE\u6765\u4F11\u606F\u3002"
+  },
+  {
+    id: "names",
+    title: { zh: "\u4EBA\u540D \xB7 \u5730\u540D", en: "Names \xB7 places" },
+    hint: {
+      zh: "\u4EBA\u540D\u3001\u5730\u540D\u4E0E\u573A\u6240\u540D\uFF0C\u6D4B\u4E13\u6709\u540D\u8BCD\u8BC6\u522B\u548C\u540C\u97F3\u6DF7\u6DC6\u3002",
+      en: "People, places and venue names; tests proper nouns and homophone confusion."
+    },
+    text: "\u6211\u8054\u7CFB\u4E00\u4E0B\u676D\u5DDE\u7684\u5468\u660E\u8FDC\uFF0C\u8BA9\u4ED6\u628A\u7075\u9690\u5BFA\u9644\u8FD1\u7684\u6C11\u5BBF\u5730\u5740\u53D1\u5230\u7FA4\u91CC\uFF0C\u6211\u4EEC\u5468\u4E94\u665A\u4E0A\u4E03\u70B9\u5728\u897F\u6E56\u6587\u5316\u5E7F\u573A\u78B0\u5934\u3002"
+  },
+  {
+    id: "self-correct",
+    title: { zh: "\u72B9\u8C6B \xB7 \u81EA\u6211\u7EA0\u6B63", en: "Hesitation \xB7 self-correction" },
+    hint: {
+      zh: "\u8BF4\u5230\u4E00\u534A\u6539\u53E3\uFF0C\u770B\u8BC6\u522B\u4FDD\u7559\u524D\u4E00\u7248\u3001\u540E\u4E00\u7248\uFF0C\u8FD8\u662F\u4E24\u7248\u90FD\u7559\u4E0B\u3002",
+      en: "A mid-sentence correction; see whether the first version, the second, or both survive."
+    },
+    text: "\u90A3\u4E2A\u65B9\u6848\u6211\u662F\u8BF4\u5148\u505A\u7070\u5EA6\uFF0C\u4E0D\u5BF9\uFF0C\u662F\u5148\u505A\u5C0F\u8303\u56F4\u6D4B\u8BD5\uFF0C\u7136\u540E\u518D\u51B3\u5B9A\u8981\u4E0D\u8981\u5168\u91CF\u63A8\uFF0C\u55EF\uFF0C\u5927\u6982\u4E0B\u5468\u7ED9\u7ED3\u8BBA\u3002"
+  },
+  {
+    id: "questions",
+    title: { zh: "\u7591\u95EE \xB7 \u77ED\u53E5", en: "Questions \xB7 short clauses" },
+    hint: {
+      zh: "\u53CD\u95EE\u3001\u7591\u95EE\u548C\u77ED\u53E5\u8FDE\u8BFB\uFF0C\u6D4B\u95EE\u53F7\u5904\u7406\u4E0E\u65AD\u53E5\u3002",
+      en: "Rhetorical questions and short clauses; tests question marks and segmentation."
+    },
+    text: "\u771F\u7684\u5047\u7684\uFF1F\u4ED6\u6628\u5929\u4E0D\u662F\u8BF4\u8FD8\u5728\u6539\u5417\uFF1F\u554A\u2026\u2026\u884C\u5427\uFF0C\u90A3\u6211\u665A\u70B9\u518D\u95EE\u4ED6\u4E00\u904D\uFF0C\u987A\u4FBF\u628A\u4F1A\u8BAE\u7EAA\u8981\u53D1\u8FC7\u53BB\uFF0C\u8F9B\u82E6\u5566\uFF0C\u6211\u5148\u53BB\u628A\u6750\u6599\u6574\u7406\u4E00\u4E0B\u3002"
+  },
+  {
+    id: "english",
+    title: { zh: "\u7EAF\u82F1\u6587", en: "English only" },
+    hint: {
+      zh: "\u6574\u6BB5\u82F1\u6587\u8FDE\u8BFB\uFF0C\u6D4B\u82F1\u6587\u8BC6\u522B\u4EE5\u53CA\u6807\u70B9\u3001\u5927\u5C0F\u5199\u8868\u73B0\u3002",
+      en: "A full English paragraph; tests English recognition, punctuation and casing."
+    },
+    text: "Could you send me the latest build before the meeting? I want to check the startup time and the microphone permission flow on a clean profile. If anything looks off, I'll leave a note in the shared doc."
+  },
+  {
+    id: "lists",
+    title: { zh: "\u5217\u4E3E \xB7 \u987F\u53F7", en: "Lists \xB7 enumeration" },
+    hint: {
+      zh: "\u987F\u53F7\u5E76\u5217\u7684\u8FDE\u7EED\u77ED\u8BCD\uFF0C\u6D4B\u5E76\u5217\u9879\u4E4B\u95F4\u7684\u5207\u5206\u3002",
+      en: "A run of comma-separated items; tests splitting between enumerations."
+    },
+    text: "\u9700\u8981\u51C6\u5907\u7684\u6709\uFF1A\u7B14\u8BB0\u672C\u3001\u5145\u7535\u5668\u3001\u8F6C\u63A5\u5934\u3001\u5F55\u97F3\u7B14\uFF0C\u8FD8\u6709\u4E24\u4EFD\u6253\u5370\u597D\u7684\u6750\u6599\uFF1B\u5BF9\u4E86\uFF0C\u522B\u5FD8\u4E86\u628A\u95E8\u53E3\u7684\u5FEB\u9012\u4E00\u8D77\u5E26\u4E0A\u3002"
+  },
+  {
+    id: "emotion",
+    title: { zh: "\u611F\u53F9 \xB7 \u60C5\u7EEA", en: "Exclamation \xB7 emotion" },
+    hint: {
+      zh: "\u97F3\u91CF\u548C\u8BED\u6C14\u8D77\u4F0F\u8F83\u5927\uFF0C\u6D4B\u611F\u53F9\u53E5\u4E0E\u60C5\u7EEA\u5BF9\u8BC6\u522B\u7684\u5F71\u54CD\u3002",
+      en: "Big swings in volume and tone; tests exclamations and emotional delivery."
+    },
+    text: "\u54C7\uFF0C\u8FD9\u4E2A\u6548\u679C\u4E5F\u592A\u660E\u663E\u4E86\u5427\uFF01\u521A\u624D\u90A3\u6BB5\u566A\u58F0\u51E0\u4E4E\u5B8C\u5168\u88AB\u538B\u4E0B\u53BB\u4E86\uFF0C\u4E0D\u8FC7\u4EBA\u58F0\u597D\u50CF\u4E5F\u6709\u70B9\u95F7\uFF0C\u6211\u4EEC\u518D\u8C03\u4E00\u7248\u8BD5\u8BD5\uFF0C\u8BF4\u4E0D\u5B9A\u4F1A\u66F4\u597D\u3002"
+  }
+];
+function sampleReadParts(text) {
+  const cjk = (text.match(/[\u3400-\u9fff]/g) ?? []).length;
+  const words = (text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? []).length;
+  const digits = (text.match(/\d/g) ?? []).length;
+  return { cjk, words, digits };
+}
+function estimateReadSeconds(text) {
+  const { cjk, words, digits } = sampleReadParts(text);
+  const seconds = (cjk + digits) / 4.2 + words / 2.4;
+  return Math.max(1, Math.round(seconds));
+}
+
+// src/bench-view.tsx
+var import_jsx_runtime2 = require("react/jsx-runtime");
+var BASE_PATH2 = "/voice-mode";
+var SAMPLE_RATE3 = 16e3;
+var MAX_SECONDS2 = 120;
+var MIN_SECONDS = 0.5;
+var NOISE_OPTIONS = ["quiet", "talk", "media", "fan", "other"];
+function noiseLabel(n) {
+  if (n === "quiet") return t("benchNoiseQuiet");
+  if (n === "talk") return t("benchNoiseTalk");
+  if (n === "media") return t("benchNoiseMedia");
+  if (n === "fan") return t("benchNoiseFan");
+  return t("benchNoiseOther");
+}
+function kindLabel(k) {
+  return k === "noise" ? t("benchKindNoise") : t("benchKindSpeech");
+}
+function modeLabel(m) {
+  return m === "chain" ? t("benchModeChain") : t("benchModeRaw");
+}
+function captureConstraints(mode) {
+  return {
+    audio: {
+      channelCount: 1,
+      echoCancellation: mode === "chain",
+      noiseSuppression: false,
+      autoGainControl: false
+    }
+  };
+}
+function encodePcm16(pcm) {
+  const out = new ArrayBuffer(pcm.length * 2);
+  const view = new DataView(out);
+  for (let i = 0; i < pcm.length; i++) {
+    const v = Math.max(-1, Math.min(1, pcm[i]));
+    view.setInt16(i * 2, Math.round(v < 0 ? v * 32768 : v * 32767), true);
+  }
+  return out;
+}
+function encodeWavLocal(pcm) {
+  const data = encodePcm16(pcm);
+  const dataLen = data.byteLength;
+  const head = new ArrayBuffer(44);
+  const view = new DataView(head);
+  const ascii = (off, s) => {
+    for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+  };
+  ascii(0, "RIFF");
+  view.setUint32(4, 36 + dataLen, true);
+  ascii(8, "WAVE");
+  ascii(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, SAMPLE_RATE3, true);
+  view.setUint32(28, SAMPLE_RATE3 * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  ascii(36, "data");
+  view.setUint32(40, dataLen, true);
+  return new Blob([head, data], { type: "audio/wav" });
+}
+function concatChunks(chunks) {
+  let total = 0;
+  for (const c of chunks) total += c.length;
+  const out = new Float32Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    out.set(c, off);
+    off += c.length;
+  }
+  return out;
+}
+var asSeconds = (ms) => (ms / 1e3).toFixed(1);
+var asPercent = (v) => v === null ? "\u2014" : `${(v * 100).toFixed(1)}%`;
+var EMPTY_PAYLOAD = { items: [], jobs: [] };
+function VoiceBenchPage() {
+  useLang();
+  const [tab, setTab] = (0, import_react3.useState)("baseline");
+  const [data, setData] = (0, import_react3.useState)(EMPTY_PAYLOAD);
+  const [place, setPlace] = (0, import_react3.useState)("");
+  const [noise, setNoise] = (0, import_react3.useState)("quiet");
+  const [kind, setKind] = (0, import_react3.useState)("noise");
+  const [mode, setMode] = (0, import_react3.useState)("chain");
+  const [reference, setReference] = (0, import_react3.useState)("");
+  const [sampleId, setSampleId] = (0, import_react3.useState)(BENCH_SAMPLES[0].id);
+  const [customOpen, setCustomOpen] = (0, import_react3.useState)(false);
+  const [note, setNote] = (0, import_react3.useState)("");
+  const [notice, setNotice] = (0, import_react3.useState)("");
+  const [busy, setBusy] = (0, import_react3.useState)(false);
+  const [recording, setRecording] = (0, import_react3.useState)(false);
+  const [elapsedMs, setElapsedMs] = (0, import_react3.useState)(0);
+  const [level, setLevel] = (0, import_react3.useState)(0);
+  const [draft, setDraft] = (0, import_react3.useState)(null);
+  const [helpOpen, setHelpOpen] = (0, import_react3.useState)(true);
+  const rec = (0, import_react3.useRef)(null);
+  const draftUrl = (0, import_react3.useRef)(null);
+  const load = async () => {
+    try {
+      const res = await fetch(`${BASE_PATH2}/bench/list`);
+      if (!res.ok) return;
+      const payload = await res.json();
+      setData({ dir: payload.dir, items: payload.items ?? [], jobs: payload.jobs ?? [] });
+    } catch {
+    }
+  };
+  (0, import_react3.useEffect)(() => {
+    void load();
+  }, []);
+  (0, import_react3.useEffect)(() => {
+    if (data.jobs.length === 0) return;
+    const timer = window.setInterval(() => void load(), 800);
+    return () => window.clearInterval(timer);
+  }, [data.jobs.length, load]);
+  (0, import_react3.useEffect)(() => () => {
+    const r = rec.current;
+    if (r) {
+      window.clearInterval(r.timer);
+      try {
+        r.node.disconnect();
+        r.source.disconnect();
+      } catch {
+      }
+      for (const track of r.stream.getTracks()) track.stop();
+      void r.ctx.close().catch(() => void 0);
+      rec.current = null;
+    }
+    if (draftUrl.current) URL.revokeObjectURL(draftUrl.current);
+  }, []);
+  const clearDraft = () => {
+    if (draftUrl.current) {
+      URL.revokeObjectURL(draftUrl.current);
+      draftUrl.current = null;
+    }
+    setDraft(null);
+  };
+  const selectedSample = BENCH_SAMPLES.find((s) => s.id === sampleId) ?? BENCH_SAMPLES[0];
+  const effectiveReference = customOpen ? reference.trim() : selectedSample.text;
+  const dropDraftOnTextChange = () => {
+    if (!draft) return;
+    clearDraft();
+    setNotice(t("benchSampleChanged"));
+  };
+  const chooseSample = (id) => {
+    setSampleId(id);
+    setCustomOpen(false);
+    dropDraftOnTextChange();
+  };
+  const nextSample = () => {
+    const i = BENCH_SAMPLES.findIndex((s) => s.id === selectedSample.id);
+    chooseSample(BENCH_SAMPLES[(i + 1) % BENCH_SAMPLES.length].id);
+  };
+  const toggleCustom = () => {
+    if (customOpen) {
+      setCustomOpen(false);
+      dropDraftOnTextChange();
+      return;
+    }
+    if (!reference.trim()) setReference(selectedSample.text);
+    setCustomOpen(true);
+    dropDraftOnTextChange();
+  };
+  const stopRecording = () => {
+    const r = rec.current;
+    if (!r) return;
+    rec.current = null;
+    window.clearInterval(r.timer);
+    setRecording(false);
+    setLevel(0);
+    const durationMs = Date.now() - r.startedAt;
+    try {
+      r.node.disconnect();
+      r.source.disconnect();
+    } catch {
+    }
+    for (const track of r.stream.getTracks()) track.stop();
+    void r.ctx.close().catch(() => void 0);
+    const pcm = concatChunks(r.chunks);
+    r.chunks = [];
+    if (pcm.length < SAMPLE_RATE3 * MIN_SECONDS) {
+      setNotice(t("benchTooShort"));
+      setElapsedMs(0);
+      return;
+    }
+    const blob = encodeWavLocal(pcm);
+    const url = URL.createObjectURL(blob);
+    if (draftUrl.current) URL.revokeObjectURL(draftUrl.current);
+    draftUrl.current = url;
+    setDraft({ pcm, durationMs, url });
+    setElapsedMs(durationMs);
+    setNotice("");
+  };
+  const startRecording = async () => {
+    setNotice("");
+    clearDraft();
+    setElapsedMs(0);
+    let stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(captureConstraints(mode));
+    } catch {
+      setNotice(t("benchMicDenied"));
+      return;
+    }
+    let ctx = null;
+    try {
+      ctx = new AudioContext();
+      await ctx.resume().catch(() => void 0);
+      const blobUrl = URL.createObjectURL(new Blob(['"use strict";\n(() => {\n  // src/resample.ts\n  function resampleLinear(src, srcRate, dstRate) {\n    if (srcRate === dstRate) return src;\n    if (src.length === 0) return src;\n    const ratio = srcRate / dstRate;\n    const outLen = Math.max(1, Math.floor(src.length / ratio));\n    const out = new Float32Array(outLen);\n    for (let i = 0; i < outLen; i++) {\n      const pos = i * ratio;\n      const i0 = Math.floor(pos);\n      const i1 = Math.min(i0 + 1, src.length - 1);\n      const frac = pos - i0;\n      out[i] = src[i0] + (src[i1] - src[i0]) * frac;\n    }\n    return out;\n  }\n\n  // src/audio-worklet.ts\n  var TARGET_RATE = 16e3;\n  var CHUNK = 1024;\n  var RATIO = sampleRate / TARGET_RATE;\n  var NEED = Math.ceil(CHUNK * RATIO);\n  var VoiceCaptureProcessor = class extends AudioWorkletProcessor {\n    acc = new Float32Array(0);\n    accLen = 0;\n    process(inputs) {\n      const ch = inputs[0]?.[0];\n      if (ch && ch.length > 0) this.push(ch);\n      this.drain();\n      return true;\n    }\n    push(ch) {\n      if (this.accLen + ch.length > this.acc.length) {\n        let cap = this.acc.length > 0 ? this.acc.length : NEED * 2;\n        while (cap < this.accLen + ch.length) cap *= 2;\n        const next = new Float32Array(cap);\n        next.set(this.acc.subarray(0, this.accLen));\n        this.acc = next;\n      }\n      this.acc.set(ch, this.accLen);\n      this.accLen += ch.length;\n    }\n    drain() {\n      while (this.accLen >= NEED) {\n        const src = sampleRate === TARGET_RATE ? this.acc.subarray(0, CHUNK) : resampleLinear(this.acc.subarray(0, NEED), sampleRate, TARGET_RATE);\n        const chunk = new Float32Array(CHUNK);\n        chunk.set(src.length >= CHUNK ? src.subarray(0, CHUNK) : src);\n        this.port.postMessage(chunk, [chunk.buffer]);\n        this.acc.copyWithin(0, NEED, this.accLen);\n        this.accLen -= NEED;\n      }\n    }\n  };\n  registerProcessor("voice-capture", VoiceCaptureProcessor);\n})();\n'], { type: "text/javascript" }));
+      try {
+        await ctx.audioWorklet.addModule(blobUrl);
+      } finally {
+        URL.revokeObjectURL(blobUrl);
+      }
+      const node = new AudioWorkletNode(ctx, "voice-capture", {
+        numberOfInputs: 1,
+        numberOfOutputs: 1,
+        outputChannelCount: [1]
+      });
+      const source = ctx.createMediaStreamSource(stream);
+      const chunks = [];
+      let peak = 0;
+      node.port.onmessage = (e) => {
+        const chunk = e.data;
+        if (!(chunk instanceof Float32Array) || chunk.length === 0) return;
+        chunks.push(chunk);
+        let sum = 0;
+        for (let i = 0; i < chunk.length; i++) sum += chunk[i] * chunk[i];
+        const rms = Math.sqrt(sum / chunk.length);
+        if (rms > peak) peak = rms;
+        setLevel((prev) => Math.max(rms, prev * 0.85));
+      };
+      source.connect(node);
+      node.connect(ctx.destination);
+      const startedAt = Date.now();
+      const timer = window.setInterval(() => {
+        const ms = Date.now() - startedAt;
+        setElapsedMs(ms);
+        if (ms >= MAX_SECONDS2 * 1e3) {
+          setNotice(t("benchMaxReached"));
+          stopRecording();
+        }
+      }, 200);
+      rec.current = { ctx, node, source, stream, chunks, startedAt, timer };
+      setRecording(true);
+    } catch {
+      setNotice(t("benchMicUnavailable"));
+      try {
+        ctx?.close?.();
+      } catch {
+      }
+      for (const track of stream?.getTracks() ?? []) track.stop();
+    }
+  };
+  const saveDraft = async () => {
+    if (!draft) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      const params = new URLSearchParams({
+        place: place.trim(),
+        noise,
+        kind,
+        reference: kind === "speech" ? effectiveReference : "",
+        note: note.trim(),
+        mode
+      });
+      const res = await fetch(`${BASE_PATH2}/bench/save?${params.toString()}`, {
+        method: "POST",
+        headers: { "content-type": "application/octet-stream" },
+        body: encodePcm16(draft.pcm)
+      });
+      if (!res.ok) {
+        setNotice(errorText(await res.json().catch(() => null), "benchSaveFailed"));
+        return;
+      }
+      const saved = await res.json();
+      const id = saved.item?.id;
+      if (id) {
+        const ar = await fetch(`${BASE_PATH2}/bench/analyze?id=${encodeURIComponent(id)}`, { method: "POST" });
+        if (!ar.ok) setNotice(t("benchAnalyzeBusy"));
+      }
+      clearDraft();
+      setElapsedMs(0);
+      await load();
+    } catch {
+      setNotice(t("benchSaveFailed"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const analyzeItem = async (id) => {
+    try {
+      const res = await fetch(`${BASE_PATH2}/bench/analyze?id=${encodeURIComponent(id)}`, { method: "POST" });
+      if (!res.ok) setNotice(t("benchAnalyzeBusy"));
+      await load();
+    } catch {
+      setNotice(t("benchAnalyzeFailed"));
+    }
+  };
+  const removeItem = async (id) => {
+    try {
+      await fetch(`${BASE_PATH2}/bench/delete?id=${encodeURIComponent(id)}`, { method: "POST" });
+      await load();
+    } catch {
+      setNotice(t("benchAnalyzeFailed"));
+    }
+  };
+  const jobFor = (id) => data.jobs.find((j) => j.id === id);
+  const summary = (() => {
+    const groups = /* @__PURE__ */ new Map();
+    for (const item of data.items) {
+      const a = item.analysis;
+      if (!a) continue;
+      const key = `${item.place}\0${item.noise}`;
+      let g = groups.get(key);
+      if (!g) {
+        g = { place: item.place, noise: item.noise, n: 0, cer: [], onsets: [], endpoints: [] };
+        groups.set(key, g);
+      }
+      g.n++;
+      if (a.cer !== null) g.cer.push(a.cer);
+      g.onsets.push(a.onsets);
+      g.endpoints.push(a.endpoints);
+    }
+    const avg = (xs) => xs.length === 0 ? null : xs.reduce((s, x) => s + x, 0) / xs.length;
+    return [...groups.values()].map((g) => ({ ...g, cerAvg: avg(g.cer), onsetsAvg: avg(g.onsets), endpointsAvg: avg(g.endpoints) })).sort((a, b) => (a.place || "\uFFFF").localeCompare(b.place || "\uFFFF") || a.noise.localeCompare(b.noise));
+  })();
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.root, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.header, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.title, children: t("benchTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.subtitle, children: t("benchSubtitle") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.ghostBtn, onClick: () => void load(), children: t("benchRefresh") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { role: "tablist", "aria-label": t("benchTitle"), style: styles.tabBar, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "button",
+      {
+        type: "button",
+        role: "tab",
+        "aria-selected": tab === "baseline",
+        onClick: () => setTab("baseline"),
+        style: { ...styles.tab, ...tab === "baseline" ? styles.tabActive : null },
+        children: t("benchTabBaseline")
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { style: styles.card, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", style: styles.sectionToggle, onClick: () => setHelpOpen((v) => !v), "aria-expanded": helpOpen, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("benchHelpTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.chevron, children: helpOpen ? "\u25BE" : "\u25B8" })
+      ] }),
+      helpOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.helpBody, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("ol", { style: styles.helpList, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpStep1") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpStep2") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpStep3") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpStep4") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.helpHead, children: t("benchHelpMetricTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("ul", { style: styles.helpList, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpMetricCer") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpMetricOnsets") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpMetricEndpoints") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpMetricRtf") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.helpHead, children: t("benchHelpPlanTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("ul", { style: styles.helpList, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpPlanQuiet") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpPlanTalk") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpPlanMedia") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t("benchHelpPlanFan") })
+        ] }),
+        data.dir && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.helpData, children: [
+          t("benchHelpDataDir"),
+          " ",
+          data.dir
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { style: styles.card, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.fieldGrid, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchPlaceLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              style: styles.input,
+              value: place,
+              placeholder: t("benchPlacePlaceholder"),
+              onChange: (e) => setPlace(e.target.value)
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchNoiseLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { style: styles.input, value: noise, onChange: (e) => setNoise(e.target.value), children: NOISE_OPTIONS.map((n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: n, children: noiseLabel(n) }, n)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchKindLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { style: styles.input, value: kind, onChange: (e) => setKind(e.target.value), children: ["noise", "speech"].map((k) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: k, children: kindLabel(k) }, k)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchModeLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { style: styles.input, value: mode, onChange: (e) => setMode(e.target.value), children: ["chain", "raw"].map((m) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: m, children: modeLabel(m) }, m)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.hint, children: kind === "noise" ? t("benchKindNoiseHint") : t("benchKindSpeechHint") }),
+      kind === "speech" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.sampleCard, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.sampleHead, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchSampleLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.sampleMeta, children: t("benchSampleTaken", {
+            seconds: estimateReadSeconds(customOpen ? reference : selectedSample.text)
+          }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.sampleBar, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "select",
+            {
+              style: { ...styles.input, flex: 1, minWidth: 180 },
+              value: selectedSample.id,
+              "aria-label": t("benchSampleLabel"),
+              disabled: recording,
+              onChange: (e) => chooseSample(e.target.value),
+              children: BENCH_SAMPLES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: s.id, children: s.title[lang()] }, s.id))
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.ghostBtn, onClick: nextSample, disabled: recording, children: t("benchSampleNext") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.ghostBtn, onClick: toggleCustom, disabled: recording, children: customOpen ? t("benchSampleUsePreset") : t("benchSampleCustom") })
+        ] }),
+        customOpen ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchReferenceLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "textarea",
+            {
+              style: { ...styles.input, minHeight: 84, resize: "vertical", lineHeight: 1.7 },
+              value: reference,
+              placeholder: t("benchReferencePlaceholder"),
+              onChange: (e) => setReference(e.target.value)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.hint, children: t("benchSampleCustomHint") })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.hint, children: selectedSample.hint[lang()] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.sampleText, children: selectedSample.text })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { style: styles.field, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.fieldLabel, children: t("benchNoteLabel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "input",
+          {
+            style: styles.input,
+            value: note,
+            placeholder: t("benchNotePlaceholder"),
+            onChange: (e) => setNote(e.target.value)
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.hint, children: t("benchModeHint") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.recordRow, children: [
+        !recording ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.recordBtn, onClick: () => void startRecording(), disabled: busy, children: t("benchRecordStart") }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: { ...styles.recordBtn, ...styles.recordBtnStop }, onClick: stopRecording, children: t("benchRecordStop") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.meter, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { ...styles.meterFill, width: `${Math.min(100, Math.round(level * 320))}%` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.timer, children: recording ? `${t("benchRecording")} ${asSeconds(elapsedMs)}s` : `${t("benchDuration")} ${asSeconds(elapsedMs)}s` })
+      ] }),
+      draft && !recording && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.draftRow, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("audio", { src: draft.url, controls: true, style: styles.audio }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.primaryBtn, onClick: () => void saveDraft(), disabled: busy, children: busy ? t("benchSaving") : t("benchSaveAnalyze") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.ghostBtn, onClick: clearDraft, disabled: busy, children: t("benchRerecord") })
+      ] }),
+      notice && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.notice, children: notice })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { style: styles.card, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.sectionHead, children: t("benchSummaryTitle") }),
+      summary.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.hint, children: t("benchSummaryEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { style: styles.table, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchColPlace") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchNoiseLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchSummaryCount") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColCer") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColOnsets") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColEndpoints") })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tbody", { children: summary.map((g) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.td, children: g.place || t("benchPlaceUnknown") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.td, children: noiseLabel(g.noise) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: g.n }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: asPercent(g.cerAvg) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: g.onsetsAvg === null ? "\u2014" : g.onsetsAvg.toFixed(1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: g.endpointsAvg === null ? "\u2014" : g.endpointsAvg.toFixed(1) })
+        ] }, `${g.place}\0${g.noise}`)) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { style: styles.card, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.sectionHead, children: t("benchListTitle") }),
+      data.items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: styles.hint, children: t("benchEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { style: styles.table, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchColTime") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchColPlace") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchNoiseLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th, children: t("benchKindLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColDuration") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColCer") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColOnsets") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.thNum, children: t("benchColEndpoints") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { style: styles.th })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tbody", { children: data.items.map((item) => {
+          const a = item.analysis;
+          const job = jobFor(item.id);
+          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(React2.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.td, children: new Date(item.createdAt).toLocaleString() }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.td, children: item.place || t("benchPlaceUnknown") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.td, children: noiseLabel(item.noise) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("td", { style: styles.td, children: [
+                kindLabel(item.kind),
+                item.kind === "speech" && !item.reference ? ` \xB7 ${t("benchNoReference")}` : ""
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("td", { style: styles.tdNum, children: [
+                asSeconds(item.durationMs),
+                "s"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: a ? asPercent(a.cer) : "\u2014" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: a ? a.onsets : "\u2014" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdNum, children: a ? a.endpoints : "\u2014" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("td", { style: styles.tdActions, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "audio",
+                  {
+                    src: `${BASE_PATH2}/bench/audio?id=${encodeURIComponent(item.id)}`,
+                    controls: true,
+                    preload: "none",
+                    style: styles.audioSmall
+                  }
+                ),
+                job ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: styles.badge, children: `${t("benchAnalyzing")} ${Math.round(job.progress * 100)}%` }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.linkBtn, onClick: () => void analyzeItem(item.id), children: a ? t("benchReanalyze") : t("benchAnalyze") }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", style: styles.linkBtnDanger, onClick: () => void removeItem(item.id), children: t("benchDelete") })
+              ] })
+            ] }),
+            a && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { style: styles.tdDetail, colSpan: 9, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: styles.detailText, children: [
+              a.text ? a.text : t("benchNoText"),
+              a.truncated ? ` \xB7 ${t("benchTruncated")}` : "",
+              ` \xB7 RTF ${a.rtf.toFixed(2)}`,
+              a.firstTextMs !== null ? ` \xB7 ${t("benchColFirstText")} ${a.firstTextMs}ms` : "",
+              item.note ? ` \xB7 ${item.note}` : ""
+            ] }) }) })
+          ] }, item.id);
+        }) })
+      ] })
+    ] })
+  ] });
+}
+function BenchGlyph({ size = 18, active = false }) {
+  return React2.createElement(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: active ? 2 : 1.8,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      style: { display: "block", opacity: active ? 1 : 0.85 }
+    },
+    React2.createElement("path", { d: "M3 14h3l2 4h3l3-9h3l2 5h2" }),
+    React2.createElement("circle", { cx: 18.5, cy: 19.5, r: 1.6 })
+  );
+}
+var styles = {
+  root: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 14,
+    padding: "18px 22px 40px",
+    height: "100%",
+    overflowY: "auto",
+    boxSizing: "border-box",
+    color: "var(--dsw-alias-label-primary)",
+    fontSize: 13
+  },
+  header: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 },
+  title: { fontSize: 18, fontWeight: 600 },
+  subtitle: { marginTop: 4, color: "var(--dsw-alias-label-secondary)", fontSize: 12, lineHeight: 1.5 },
+  tabBar: { display: "flex", gap: 4, borderBottom: "1px solid var(--dsw-alias-border-l3)" },
+  tab: {
+    padding: "7px 14px",
+    border: "none",
+    background: "transparent",
+    color: "var(--dsw-alias-label-secondary)",
+    cursor: "pointer",
+    fontSize: 13,
+    borderBottom: "2px solid transparent",
+    marginBottom: -1
+  },
+  tabActive: { color: "var(--dsw-alias-label-primary)", borderBottomColor: "var(--dsw-alias-label-primary)", fontWeight: 600 },
+  card: {
+    border: "1px solid var(--dsw-alias-border-l3)",
+    borderRadius: 10,
+    padding: 14,
+    display: "flex",
+    flexDirection: "column",
+    gap: 10
+  },
+  sectionHead: { fontWeight: 600, fontSize: 13 },
+  sectionToggle: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    background: "transparent",
+    border: "none",
+    color: "inherit",
+    padding: 0,
+    cursor: "pointer",
+    fontWeight: 600,
+    fontSize: 13
+  },
+  chevron: { color: "var(--dsw-alias-label-secondary)" },
+  helpBody: { display: "flex", flexDirection: "column", gap: 8, lineHeight: 1.6 },
+  helpHead: { fontWeight: 600, color: "var(--dsw-alias-label-primary)" },
+  helpList: { margin: 0, paddingLeft: 20, color: "var(--dsw-alias-label-secondary)" },
+  helpData: { color: "var(--dsw-alias-label-caption)", fontSize: 11, wordBreak: "break-all" },
+  fieldGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 },
+  field: { display: "flex", flexDirection: "column", gap: 4 },
+  fieldLabel: { fontSize: 12, color: "var(--dsw-alias-label-secondary)" },
+  input: {
+    padding: "6px 8px",
+    borderRadius: 6,
+    border: "1px solid var(--dsw-alias-border-l3)",
+    background: "var(--dsw-alias-bg-base)",
+    color: "inherit",
+    fontSize: 13,
+    fontFamily: "inherit"
+  },
+  hint: { fontSize: 12, color: "var(--dsw-alias-label-secondary)", lineHeight: 1.5 },
+  sampleCard: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+    padding: 12,
+    borderRadius: 8,
+    border: "1px dashed var(--dsw-alias-border-l3)"
+  },
+  sampleHead: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
+  sampleMeta: { fontSize: 11, color: "var(--dsw-alias-label-caption)" },
+  sampleBar: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  sampleText: {
+    padding: "10px 12px",
+    borderLeft: "3px solid var(--dsw-alias-state-business-primary, #3b82f6)",
+    background: "var(--dsw-alias-bg-base)",
+    borderRadius: 6,
+    fontSize: 15,
+    lineHeight: 1.8,
+    letterSpacing: 0.2,
+    userSelect: "text"
+  },
+  recordRow: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
+  recordBtn: {
+    padding: "9px 18px",
+    borderRadius: 8,
+    border: "none",
+    background: "var(--dsw-alias-label-primary)",
+    color: "var(--dsw-alias-bg-base)",
+    fontWeight: 600,
+    cursor: "pointer",
+    fontSize: 13
+  },
+  recordBtnStop: { background: "var(--dsw-alias-state-error-primary, #c0392b)", color: "#fff" },
+  meter: {
+    flex: 1,
+    minWidth: 120,
+    height: 8,
+    borderRadius: 4,
+    background: "var(--dsw-alias-border-l3)",
+    overflow: "hidden"
+  },
+  meterFill: { height: "100%", background: "var(--dsw-alias-state-business-primary, #3b82f6)", transition: "width 80ms linear" },
+  timer: { fontVariantNumeric: "tabular-nums", color: "var(--dsw-alias-label-secondary)", fontSize: 12 },
+  draftRow: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" },
+  audio: { height: 32, maxWidth: 260 },
+  audioSmall: { height: 26, maxWidth: 150 },
+  primaryBtn: {
+    padding: "7px 14px",
+    borderRadius: 7,
+    border: "none",
+    background: "var(--dsw-alias-state-business-primary, #3b82f6)",
+    color: "#fff",
+    fontWeight: 600,
+    cursor: "pointer",
+    fontSize: 12
+  },
+  ghostBtn: {
+    padding: "6px 12px",
+    borderRadius: 7,
+    border: "1px solid var(--dsw-alias-border-l3)",
+    background: "transparent",
+    color: "inherit",
+    cursor: "pointer",
+    fontSize: 12
+  },
+  notice: { fontSize: 12, color: "var(--dsw-alias-state-error-primary, #c0392b)" },
+  table: { width: "100%", borderCollapse: "collapse", fontSize: 12 },
+  th: { textAlign: "left", padding: "6px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)", color: "var(--dsw-alias-label-secondary)", fontWeight: 500 },
+  thNum: { textAlign: "right", padding: "6px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)", color: "var(--dsw-alias-label-secondary)", fontWeight: 500 },
+  td: { padding: "6px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)" },
+  tdNum: { padding: "6px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)", textAlign: "right", fontVariantNumeric: "tabular-nums" },
+  tdDetail: { padding: "0 8px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)" },
+  tdActions: { padding: "6px 8px", borderBottom: "1px solid var(--dsw-alias-border-l3)", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" },
+  linkBtn: { background: "transparent", border: "none", color: "var(--dsw-alias-state-business-primary, #3b82f6)", cursor: "pointer", padding: 0, fontSize: 12 },
+  linkBtnDanger: { background: "transparent", border: "none", color: "var(--dsw-alias-state-error-primary, #c0392b)", cursor: "pointer", padding: 0, fontSize: 12 },
+  badge: { color: "var(--dsw-alias-label-secondary)", fontSize: 11 },
+  detailText: { color: "var(--dsw-alias-label-secondary)", lineHeight: 1.5, fontFamily: "var(--ds-font-family-code, monospace)", fontSize: 11 }
+};
+
 // src/settings-http-scope.ts
 var SETTINGS_URL = "/voice-mode/settings";
 var RETRY_BASE_MS = 500;
@@ -7238,7 +8231,7 @@ function takeOnceHint(key, storage) {
 }
 
 // src/client.tsx
-var import_jsx_runtime2 = require("react/jsx-runtime");
+var import_jsx_runtime3 = require("react/jsx-runtime");
 var isSpeechTrueCount = 0;
 var interruptFirstAt = 0;
 var isSpeechFalseRun = 0;
@@ -7268,7 +8261,7 @@ var presetVoiceCache = null;
 async function fetchPresetVoice(presetId) {
   if (!presetVoiceCache) {
     try {
-      const res = await fetch(`${BASE_PATH2}/presets`);
+      const res = await fetch(`${BASE_PATH3}/presets`);
       if (!res.ok) return null;
       const data = await res.json();
       const next = {};
@@ -7353,7 +8346,7 @@ var AUTO_SEND_EXTRA_MS = 1200;
 var ECHO_TAIL_MS = 400;
 var TOGGLE_TIMEOUT_MS = 8e3;
 var WAVE_BARS = 14;
-var BASE_PATH2 = "/voice-mode";
+var BASE_PATH3 = "/voice-mode";
 function displaySettings(c) {
   return {
     readAloud: c.readAloud === "always" || c.readAloud === "off" ? c.readAloud : "voice",
@@ -7439,7 +8432,7 @@ function apply(ctx) {
   const activity = { declared: false, mounted: 0, listeners: /* @__PURE__ */ new Set() };
   const activityChanged = () => activity.listeners.forEach((fn) => fn());
   const ActivityMic = (props) => {
-    (0, import_react3.useEffect)(() => {
+    (0, import_react4.useEffect)(() => {
       activity.mounted++;
       activityChanged();
       return () => {
@@ -7447,11 +8440,11 @@ function apply(ctx) {
         activityChanged();
       };
     }, []);
-    return React2.createElement(MicButton, props);
+    return React3.createElement(MicButton, props);
   };
   const RightMic = (props) => {
-    const [show, setShow] = (0, import_react3.useState)(() => !activity.declared);
-    (0, import_react3.useEffect)(() => {
+    const [show, setShow] = (0, import_react4.useState)(() => !activity.declared);
+    (0, import_react4.useEffect)(() => {
       let timer;
       const evaluate = () => {
         clearTimeout(timer);
@@ -7466,7 +8459,7 @@ function apply(ctx) {
         clearTimeout(timer);
       };
     }, []);
-    return show ? React2.createElement(MicButton, props) : null;
+    return show ? React3.createElement(MicButton, props) : null;
   };
   ctx.slots.inject("conversation.input.activity", () => {
     activity.declared = true;
@@ -7545,21 +8538,40 @@ function apply(ctx) {
         // 切换语言前的旧文案冻在菜单里；函数形式每次渲染读当前语言。
         label: () => t("stateVoiceMode")
       },
-      () => React2.createElement(VoiceSettingsCard, { scope })
+      () => React3.createElement(VoiceSettingsCard, { scope })
     )
   );
   ctx.slots.inject(
     "settings.section",
     () => ctx.slots.register(
       { name: "settings.section", id: "voice-mode", order: 100, label: () => t("stateVoiceMode") },
-      () => React2.createElement(VoiceSettingsCard, { scope, defaultOpen: true })
+      () => React3.createElement(VoiceSettingsCard, { scope, defaultOpen: true })
     )
   );
   ctx.slots.inject(
     "plugins.bundle.config",
     () => ctx.slots.register(
       { name: "plugins.bundle.config", key: "dsh-voice-mode" },
-      (props) => props?.view === "summary" ? React2.createElement("span", null, t("settingsCardDesc")) : React2.createElement(VoiceSettingsCard, { scope })
+      (props) => props?.view === "summary" ? React3.createElement("span", null, t("settingsCardDesc")) : React3.createElement(VoiceSettingsCard, { scope })
+    )
+  );
+  ctx.slots.inject(
+    "sidebar.panellist",
+    () => ctx.slots.register(
+      {
+        name: "sidebar.panellist",
+        id: "voice-bench",
+        order: 40,
+        label: () => t("benchNav")
+      },
+      BenchGlyph
+    )
+  );
+  ctx.slots.inject(
+    "main",
+    () => ctx.slots.register(
+      { name: "main", key: "voice-bench" },
+      () => React3.createElement(VoiceBenchPage)
     )
   );
 }
@@ -7834,7 +8846,7 @@ function createAudioEngine(setUi, onPlayed, onPlaybackRef, onAllPlayed) {
     }
   };
 }
-function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
+function createVoiceBus(basePath = BASE_PATH3, ctx, replayLimits) {
   let activeSessionId = null;
   let focusedSessionId = null;
   const focusOwners = /* @__PURE__ */ new Map();
@@ -7872,7 +8884,7 @@ function createVoiceBus(basePath = BASE_PATH2, ctx, replayLimits) {
     });
   };
   const DEFAULT_BOOT = {
-    basePath: BASE_PATH2,
+    basePath: BASE_PATH3,
     silenceMs: 1500,
     interruptLevel: 0,
     idleTimeoutMinutes: 5,
@@ -8866,7 +9878,7 @@ var styleRefCount = 0;
 var styleEl = null;
 var VOICE_CSS_ATTR = "data-dshvm-css";
 function useVoiceCss() {
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     styleRefCount++;
     if (!styleEl) {
       document.head.querySelectorAll?.(`style[${VOICE_CSS_ATTR}]`).forEach?.((n) => n.remove());
@@ -8998,13 +10010,13 @@ function MicMenu({
   canReplay,
   canReplayTurn
 }) {
-  const modeGroupId = React2.useId();
-  const readGroupId = React2.useId();
-  const [snap, setSnap] = (0, import_react3.useState)(() => scope.getSnapshot());
-  (0, import_react3.useEffect)(() => scope.subscribe(() => setSnap({ ...scope.getSnapshot() })), [scope]);
-  const menuRef = (0, import_react3.useRef)(null);
-  const [adj, setAdj] = (0, import_react3.useState)(null);
-  (0, import_react3.useEffect)(() => {
+  const modeGroupId = React3.useId();
+  const readGroupId = React3.useId();
+  const [snap, setSnap] = (0, import_react4.useState)(() => scope.getSnapshot());
+  (0, import_react4.useEffect)(() => scope.subscribe(() => setSnap({ ...scope.getSnapshot() })), [scope]);
+  const menuRef = (0, import_react4.useRef)(null);
+  const [adj, setAdj] = (0, import_react4.useState)(null);
+  (0, import_react4.useEffect)(() => {
     const id = requestAnimationFrame(() => {
       const el = menuRef.current;
       if (!el) return;
@@ -9025,7 +10037,7 @@ function MicMenu({
     });
     return () => cancelAnimationFrame(id);
   }, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     menuRef.current?.querySelector("button")?.focus();
     const onDown = (e) => {
       if (e.target instanceof Node) {
@@ -9081,11 +10093,11 @@ function MicMenu({
     ...below ? { top: r ? Math.round(r.bottom + 8) : 96 } : { bottom: Math.round(vh - r.top + 8) },
     ...adj && (adj.dx !== 0 || adj.dy !== 0) ? { transform: `translate(${adj.dx}px, ${adj.dy}px)` } : null
   };
-  const item = (role2, checked, label, onPick) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", role: role2, "aria-checked": checked, className: "dshvm-menu-item", onClick: onPick, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "dshvm-menu-check", "aria-hidden": "true", children: checked ? "\u2713" : "" })
+  const item = (role2, checked, label, onPick) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", role: role2, "aria-checked": checked, className: "dshvm-menu-item", onClick: onPick, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dshvm-menu-check", "aria-hidden": "true", children: checked ? "\u2713" : "" })
   ] }, label);
-  const action = (key, label, onPick, disabled = false) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", role: "menuitem", className: "dshvm-menu-item", disabled, onClick: onPick, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: label }) }, key);
+  const action = (key, label, onPick, disabled = false) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", role: "menuitem", className: "dshvm-menu-item", disabled, onClick: onPick, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: label }) }, key);
   const set2 = (field, value) => {
     void Promise.resolve(scope.set(field, value)).finally(() => {
       if (field === "mode") {
@@ -9098,25 +10110,25 @@ function MicMenu({
   };
   const mode = v.mode === "hold" || v.mode === "once" ? v.mode : "toggle";
   const read = v.readAloud === "always" || v.readAloud === "off" ? v.readAloud : "voice";
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { ref: menuRef, className: "dshvm-menu", role: "menu", "aria-label": t("stateVoiceMode"), style: pos, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { role: "group", "aria-labelledby": modeGroupId, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: modeGroupId, className: "dshvm-menu-label", children: t("modeLabel") }),
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { ref: menuRef, className: "dshvm-menu", role: "menu", "aria-label": t("stateVoiceMode"), style: pos, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { role: "group", "aria-labelledby": modeGroupId, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { id: modeGroupId, className: "dshvm-menu-label", children: t("modeLabel") }),
       ["toggle", "hold", "once"].map(
         (m) => item("menuitemradio", mode === m, t(m === "toggle" ? "modeToggle" : m === "hold" ? "modeHold" : "modeOnce"), () => set2("mode", m))
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { role: "group", "aria-labelledby": readGroupId, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: readGroupId, className: "dshvm-menu-label", children: t("readAloudLabel") }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { role: "group", "aria-labelledby": readGroupId, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { id: readGroupId, className: "dshvm-menu-label", children: t("readAloudLabel") }),
       ["voice", "always", "off"].map(
         (m) => item("menuitemradio", read === m, t(m === "voice" ? "readAloudVoice" : m === "always" ? "readAloudAlways" : "readAloudOff"), () => set2("readAloud", m))
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
     item("menuitemcheckbox", v.showCaptions !== false, t("showCaptionsLabel"), () => set2("showCaptions", v.showCaptions === false)),
     item("menuitemcheckbox", v.showStatusBar !== false, t("showStatusBarLabel"), () => set2("showStatusBar", v.showStatusBar === false)),
     item("menuitemcheckbox", v.autoSend !== false, t("autoSendLabel"), () => set2("autoSend", v.autoSend === false)),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dshvm-menu-sep", role: "separator" }),
     action("replay-last", t("replayLastLabel"), onReplayLast, !canReplay || read === "off"),
     action("replay-turn", t("replayTurnLabel"), onReplayTurn, !canReplayTurn || read === "off")
   ] });
@@ -9130,36 +10142,36 @@ function MicButton({
   inputActions
 }) {
   useLang();
-  const [local, setLocal] = (0, import_react3.useState)("off");
-  const localRef = (0, import_react3.useRef)("off");
-  const sidRef = (0, import_react3.useRef)(sessionId);
-  const prevSidRef = (0, import_react3.useRef)(sessionId);
-  const engineRef = (0, import_react3.useRef)(null);
-  const micReadyRef = (0, import_react3.useRef)(false);
-  const hostEnteredRef = (0, import_react3.useRef)(false);
-  const enterEpochRef = (0, import_react3.useRef)(0);
-  const actionsRef = (0, import_react3.useRef)(inputActions);
-  const submitTimerRef = (0, import_react3.useRef)(null);
-  const autoSendTimerRef = (0, import_react3.useRef)(null);
-  const idleTimerRef = (0, import_react3.useRef)(null);
-  const idleWarnTimerRef = (0, import_react3.useRef)(null);
-  const idleWarnActiveRef = (0, import_react3.useRef)(false);
-  const idleClearErrorRef = (0, import_react3.useRef)(null);
-  const idleUserActivityAtRef = (0, import_react3.useRef)(Date.now());
-  const runningRef = (0, import_react3.useRef)(false);
-  const mountedRef = (0, import_react3.useRef)(true);
-  const holdCtrlRef = (0, import_react3.useRef)(false);
-  const manualHoldRef = (0, import_react3.useRef)(false);
-  const breakRef = (0, import_react3.useRef)(null);
-  const pausedForHiddenRef = (0, import_react3.useRef)(false);
-  const hiddenFlushRef = (0, import_react3.useRef)(null);
-  const focusOwnerRef = (0, import_react3.useRef)(null);
+  const [local, setLocal] = (0, import_react4.useState)("off");
+  const localRef = (0, import_react4.useRef)("off");
+  const sidRef = (0, import_react4.useRef)(sessionId);
+  const prevSidRef = (0, import_react4.useRef)(sessionId);
+  const engineRef = (0, import_react4.useRef)(null);
+  const micReadyRef = (0, import_react4.useRef)(false);
+  const hostEnteredRef = (0, import_react4.useRef)(false);
+  const enterEpochRef = (0, import_react4.useRef)(0);
+  const actionsRef = (0, import_react4.useRef)(inputActions);
+  const submitTimerRef = (0, import_react4.useRef)(null);
+  const autoSendTimerRef = (0, import_react4.useRef)(null);
+  const idleTimerRef = (0, import_react4.useRef)(null);
+  const idleWarnTimerRef = (0, import_react4.useRef)(null);
+  const idleWarnActiveRef = (0, import_react4.useRef)(false);
+  const idleClearErrorRef = (0, import_react4.useRef)(null);
+  const idleUserActivityAtRef = (0, import_react4.useRef)(Date.now());
+  const runningRef = (0, import_react4.useRef)(false);
+  const mountedRef = (0, import_react4.useRef)(true);
+  const holdCtrlRef = (0, import_react4.useRef)(false);
+  const manualHoldRef = (0, import_react4.useRef)(false);
+  const breakRef = (0, import_react4.useRef)(null);
+  const pausedForHiddenRef = (0, import_react4.useRef)(false);
+  const hiddenFlushRef = (0, import_react4.useRef)(null);
+  const focusOwnerRef = (0, import_react4.useRef)(null);
   if (focusOwnerRef.current === null) focusOwnerRef.current = `mic-${++focusOwnerSeq}`;
   const focusOwner = focusOwnerRef.current;
-  const onceRef = (0, import_react3.useRef)(null);
-  const [onceWaiting, setOnceWaiting] = (0, import_react3.useState)(false);
-  const [onceEnding, setOnceEnding] = (0, import_react3.useState)(false);
-  const toggleHistRef = (0, import_react3.useRef)([]);
+  const onceRef = (0, import_react4.useRef)(null);
+  const [onceWaiting, setOnceWaiting] = (0, import_react4.useState)(false);
+  const [onceEnding, setOnceEnding] = (0, import_react4.useState)(false);
+  const toggleHistRef = (0, import_react4.useRef)([]);
   const bootNow = () => bus.ui.boot ?? {
     basePath: "/voice-mode",
     silenceMs: 1500,
@@ -9190,9 +10202,9 @@ function MicButton({
     senseVoice: true
   };
   useVoiceCss();
-  const [, bumpUi] = (0, import_react3.useState)(0);
-  const uiKeyRef = (0, import_react3.useRef)("");
-  (0, import_react3.useEffect)(
+  const [, bumpUi] = (0, import_react4.useState)(0);
+  const uiKeyRef = (0, import_react4.useRef)("");
+  (0, import_react4.useEffect)(
     () => bus.subscribe(({ active, ui: u }) => {
       const key = `${active}|${u.state}|${u.error ?? ""}|${u.notice ?? ""}|${u.mode}|${u.wakeWord}|${u.ttsNotice ?? ""}|${u.playing}|${u.turn}|${u.sseDown}|${u.idleWarn}|${u.isSpeech}|${u.boot?.showStatusBar}`;
       if (key === uiKeyRef.current) return;
@@ -9208,7 +10220,7 @@ function MicButton({
   let versionNoticeShown = false;
   const fetchConfig = async () => {
     try {
-      const res = await fetch(`${location.origin}${BASE_PATH2}/config`, { signal: AbortSignal.timeout(TOGGLE_TIMEOUT_MS) });
+      const res = await fetch(`${location.origin}${BASE_PATH3}/config`, { signal: AbortSignal.timeout(TOGGLE_TIMEOUT_MS) });
       if (!res.ok) return bootNow();
       const c = await res.json();
       try {
@@ -9341,7 +10353,7 @@ function MicButton({
       }
     }, idleMs);
   };
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     return bus.subscribe(() => {
       const sid = sidRef.current;
       if (localRef.current !== "on") return;
@@ -9390,7 +10402,7 @@ function MicButton({
     const hint = t("correctFixing");
     bus.setUi({ notice: hint });
     try {
-      const r = await fetch(`${location.origin}${BASE_PATH2}/correct`, {
+      const r = await fetch(`${location.origin}${BASE_PATH3}/correct`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ text, lang: activeLocale() === "en" ? "en" : "zh" }),
@@ -9732,7 +10744,7 @@ function MicButton({
         if (runningRef.current && sidRef.current) {
           bus.cancelTurn(sidRef.current);
         }
-        const cancelP = fetch(`${location.origin}${BASE_PATH2}/cancel`, {
+        const cancelP = fetch(`${location.origin}${BASE_PATH3}/cancel`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           // hold 按压中保留 host ASR 段（松手定稿续传前半句，防吃句）。
@@ -10091,11 +11103,11 @@ function MicButton({
     else if (localRef.current === "off") void enterMode();
     else if (localRef.current === "pending") cancelPending();
   };
-  const toggleRef = (0, import_react3.useRef)(toggle);
+  const toggleRef = (0, import_react4.useRef)(toggle);
   toggleRef.current = toggle;
-  const exitModeRef = (0, import_react3.useRef)(exitMode);
+  const exitModeRef = (0, import_react4.useRef)(exitMode);
   exitModeRef.current = exitMode;
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const fn = () => {
       void exitModeRef.current("manual");
     };
@@ -10104,10 +11116,10 @@ function MicButton({
       if (exitModeExternal === fn) exitModeExternal = null;
     };
   }, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     actionsRef.current = inputActions;
   }, [inputActions]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const prevSid = prevSidRef.current;
     prevSidRef.current = sessionId;
     sidRef.current = sessionId;
@@ -10125,14 +11137,14 @@ function MicButton({
       }
     }
   }, [sessionId]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const onChanged = () => {
       void fetchConfig();
     };
     window.addEventListener("dshvm-settings-changed", onChanged);
     return () => window.removeEventListener("dshvm-settings-changed", onChanged);
   }, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const onComposerKey = (e) => {
       const el = e.target;
       const editable = el instanceof HTMLElement && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.isContentEditable);
@@ -10151,9 +11163,9 @@ function MicButton({
     window.addEventListener("keydown", onComposerKey, true);
     return () => window.removeEventListener("keydown", onComposerKey, true);
   }, []);
-  const autoResumeTriedForRef = (0, import_react3.useRef)(null);
-  const autoResumeHintTimerRef = (0, import_react3.useRef)(null);
-  (0, import_react3.useEffect)(() => {
+  const autoResumeTriedForRef = (0, import_react4.useRef)(null);
+  const autoResumeHintTimerRef = (0, import_react4.useRef)(null);
+  (0, import_react4.useEffect)(() => {
     const sid = sessionId;
     if (!sid || sid === autoResumeTriedForRef.current) return;
     autoResumeTriedForRef.current = sid;
@@ -10182,15 +11194,15 @@ function MicButton({
   const useSessionHook = useSession ?? noopSelectorHook;
   const useInputHook = useInput ?? noopSelectorHook;
   const runningSel = useSessionHook((s) => s === void 0 ? void 0 : s.running);
-  const prevRunningRef = (0, import_react3.useRef)(false);
-  (0, import_react3.useEffect)(() => {
+  const prevRunningRef = (0, import_react4.useRef)(false);
+  (0, import_react4.useEffect)(() => {
     runningRef.current = runningSel === true;
     if (runningSel === true && !prevRunningRef.current && sessionId) bus.runStarted(sessionId);
     prevRunningRef.current = runningSel === true;
     checkOnce();
   }, [runningSel]);
-  (0, import_react3.useEffect)(() => bus.subscribe(() => checkOnce()), [bus]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => bus.subscribe(() => checkOnce()), [bus]);
+  (0, import_react4.useEffect)(() => {
     if (!sessionId) return;
     bus.setFocusedSession(sessionId, focusOwner);
     const onVis = () => {
@@ -10202,7 +11214,7 @@ function MicButton({
       bus.setFocusedSession(null, focusOwner);
     };
   }, [bus, sessionId]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
@@ -10231,7 +11243,7 @@ function MicButton({
         const eng = engineRef.current;
         engineRef.current = null;
         const sendToggleOff = () => {
-          void fetch(`${location.origin}${BASE_PATH2}/toggle`, {
+          void fetch(`${location.origin}${BASE_PATH3}/toggle`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ sessionId: sid, on: false, tabId: TAB_ID }),
@@ -10248,7 +11260,7 @@ function MicButton({
       }
     };
   }, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     let ctrlTimer = null;
     let ctrlHoldStart = 0;
     let otherKeyDuringCtrl = false;
@@ -10339,7 +11351,7 @@ function MicButton({
       cancelCtrl();
     };
   }, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const onInput = (e) => {
       const target = e.target;
       if (!target) return;
@@ -10351,8 +11363,8 @@ function MicButton({
     window.addEventListener("input", onInput, true);
     return () => window.removeEventListener("input", onInput, true);
   }, []);
-  const escAtRef = (0, import_react3.useRef)(0);
-  (0, import_react3.useEffect)(() => {
+  const escAtRef = (0, import_react4.useRef)(0);
+  (0, import_react4.useEffect)(() => {
     const onKeyDown = (e) => {
       if (e.key !== "Escape") return;
       if (localRef.current !== "on") return;
@@ -10421,7 +11433,7 @@ function MicButton({
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [bus]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     return bus.subscribe(() => {
       const sid = sidRef.current;
       if (localRef.current === "pending" || localRef.current === "on") {
@@ -10438,22 +11450,22 @@ function MicButton({
   const busy = bus.ui.state === "transcribing" || bus.ui.state === "loading-model";
   const holdMode = bootNow().mode === "hold";
   const liveDraft = useInputHook((s) => s?.draft ?? "") ?? "";
-  const draftRef = (0, import_react3.useRef)("");
+  const draftRef = (0, import_react4.useRef)("");
   draftRef.current = liveDraft;
   const liveQuoteCount = useInputHook((s) => s?.quotes?.length ?? 0) ?? 0;
   const liveAttachCount = useInputHook((s) => s?.attachmentIds?.length ?? 0) ?? 0;
-  const quoteRef = (0, import_react3.useRef)(0);
+  const quoteRef = (0, import_react4.useRef)(0);
   quoteRef.current = liveQuoteCount;
-  const attachRef = (0, import_react3.useRef)(0);
+  const attachRef = (0, import_react4.useRef)(0);
   attachRef.current = liveAttachCount;
-  const lastPartialRef = (0, import_react3.useRef)("");
-  const submitInFlightRef = (0, import_react3.useRef)(false);
-  const correctCycleRef = (0, import_react3.useRef)(0);
+  const lastPartialRef = (0, import_react4.useRef)("");
+  const submitInFlightRef = (0, import_react4.useRef)(false);
+  const correctCycleRef = (0, import_react4.useRef)(0);
   const livePhase = useInputHook((s) => s?.phase ?? "") ?? "";
-  const phaseRef = (0, import_react3.useRef)("");
+  const phaseRef = (0, import_react4.useRef)("");
   phaseRef.current = livePhase;
-  const [holding, setHolding] = (0, import_react3.useState)(false);
-  (0, import_react3.useEffect)(() => {
+  const [holding, setHolding] = (0, import_react4.useState)(false);
+  (0, import_react4.useEffect)(() => {
     bus.setUi({ holding });
     return () => {
       bus.setUi({ holding: false });
@@ -10468,15 +11480,15 @@ function MicButton({
     // UX：纯聆听态「语音中」与状态不符（并未在说话）→「聆听中」。
     t("buttonListening")
   ) : local === "pending" ? t("entering") : t("voiceBtn");
-  const holdPtrRef = (0, import_react3.useRef)(null);
-  const auxClickRef = (0, import_react3.useRef)(false);
-  const toggleHoldRef = (0, import_react3.useRef)(false);
-  const suppressClickUntilRef = (0, import_react3.useRef)(0);
-  const pendingHoldRef = (0, import_react3.useRef)(false);
-  const pendingHoldReleaseRef = (0, import_react3.useRef)(false);
-  const holdReleaseExitRef = (0, import_react3.useRef)(false);
-  const pressFromOffRef = (0, import_react3.useRef)(false);
-  const holdExitFallbackRef = (0, import_react3.useRef)(null);
+  const holdPtrRef = (0, import_react4.useRef)(null);
+  const auxClickRef = (0, import_react4.useRef)(false);
+  const toggleHoldRef = (0, import_react4.useRef)(false);
+  const suppressClickUntilRef = (0, import_react4.useRef)(0);
+  const pendingHoldRef = (0, import_react4.useRef)(false);
+  const pendingHoldReleaseRef = (0, import_react4.useRef)(false);
+  const holdReleaseExitRef = (0, import_react4.useRef)(false);
+  const pressFromOffRef = (0, import_react4.useRef)(false);
+  const holdExitFallbackRef = (0, import_react4.useRef)(null);
   function clearHoldExit() {
     holdReleaseExitRef.current = false;
     if (holdExitFallbackRef.current) clearTimeout(holdExitFallbackRef.current);
@@ -10493,15 +11505,15 @@ function MicButton({
       }
     }, 25e3);
   }
-  const breakTimerRef = (0, import_react3.useRef)(null);
-  const breakDotsTimerRef = (0, import_react3.useRef)(null);
+  const breakTimerRef = (0, import_react4.useRef)(null);
+  const breakDotsTimerRef = (0, import_react4.useRef)(null);
   const clearBreakTimer = () => {
     if (breakTimerRef.current !== null) {
       clearTimeout(breakTimerRef.current);
       breakTimerRef.current = null;
     }
   };
-  const selectGuardRef = (0, import_react3.useRef)(null);
+  const selectGuardRef = (0, import_react4.useRef)(null);
   const unlockSelection = () => {
     const off = selectGuardRef.current;
     if (!off) return;
@@ -10534,20 +11546,20 @@ function MicButton({
       window.removeEventListener("pointercancel", release, true);
     };
   };
-  (0, import_react3.useEffect)(() => unlockSelection, []);
-  const btnRef = (0, import_react3.useRef)(null);
-  const moreBtnRef = (0, import_react3.useRef)(null);
-  const menuTriggerRef = (0, import_react3.useRef)(null);
-  const touchMenuTimerRef = (0, import_react3.useRef)(null);
-  const touchMenuOpenedRef = (0, import_react3.useRef)(false);
+  (0, import_react4.useEffect)(() => unlockSelection, []);
+  const btnRef = (0, import_react4.useRef)(null);
+  const moreBtnRef = (0, import_react4.useRef)(null);
+  const menuTriggerRef = (0, import_react4.useRef)(null);
+  const touchMenuTimerRef = (0, import_react4.useRef)(null);
+  const touchMenuOpenedRef = (0, import_react4.useRef)(false);
   const clearTouchMenuTimer = () => {
     if (touchMenuTimerRef.current !== null) {
       clearTimeout(touchMenuTimerRef.current);
       touchMenuTimerRef.current = null;
     }
   };
-  (0, import_react3.useEffect)(() => clearTouchMenuTimer, []);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => clearTouchMenuTimer, []);
+  (0, import_react4.useEffect)(() => {
     const el = btnRef.current;
     if (!el) return;
     const onTouchStart = (ev) => {
@@ -10708,7 +11720,7 @@ function MicButton({
   const micHintInfo = !bus.ui.error && micHint !== "";
   const visual = holding ? "holding" : bus.ui.playing ? "reading" : on && onceEnding ? "ending" : on && onceWaiting ? "waiting" : on ? holdMode ? "hold" : "on" : local === "pending" ? "pending" : "off";
   const eqKind = visual === "reading" ? "out" : visual === "on" || visual === "holding" ? "in" : null;
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const el = btnRef.current;
     if (!el || !eqKind) return;
     const bars = Array.from(el.querySelectorAll(".dshvm-eq i"));
@@ -10752,15 +11764,15 @@ function MicButton({
     };
   }, [eqKind, bus]);
   const showTimer = on && !statusBarShown && !onceWaiting;
-  const [elapsed, setElapsed] = (0, import_react3.useState)(0);
-  (0, import_react3.useEffect)(() => {
+  const [elapsed, setElapsed] = (0, import_react4.useState)(0);
+  (0, import_react4.useEffect)(() => {
     setElapsed(0);
     if (!showTimer) return;
     const id = setInterval(() => setElapsed((n) => n + 1), 1e3);
     return () => clearInterval(id);
   }, [showTimer]);
-  const [menuOpen, setMenuOpen] = (0, import_react3.useState)(false);
-  const closeMenu = React2.useCallback((refocus) => {
+  const [menuOpen, setMenuOpen] = (0, import_react4.useState)(false);
+  const closeMenu = React3.useCallback((refocus) => {
     setMenuOpen(false);
     if (refocus) (menuTriggerRef.current ?? btnRef.current)?.focus();
   }, []);
@@ -10768,9 +11780,9 @@ function MicButton({
   const composerDisp = formatShortcutForDisplay(bootNow().composerShortcut, IS_MAC);
   const shortcutSuffix = shortcutDisp && composerDisp ? t("titleShortcutComposerSuffix", { keys: shortcutDisp, composerKeys: composerDisp }) : shortcutDisp ? t("titleShortcutSuffix", { keys: shortcutDisp }) : composerDisp ? t("titleShortcutSuffix", { keys: composerDisp }) : "";
   const title = bus.ui.error ? String(bus.ui.error) : reading ? t("stopReading") : on ? `${holdMode ? IS_MAC ? t("titleHoldMac") : t("titleHold") : bootNow().mode === "once" ? t("titleOnce") : IS_MAC ? t("titleToggleMac") : t("titleToggle")}${shortcutDisp ? t("titleShortcutSuffix", { keys: shortcutDisp }) : ""}` : `${holdMode ? t("titleEnterHold") : t("titleEnter")}${shortcutSuffix}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "dshvm-mic-group", "data-dshvm": "mic-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dshvm-mic-group", "data-dshvm": "mic-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
         "button",
         {
           type: "button",
@@ -10819,14 +11831,14 @@ function MicButton({
           "aria-expanded": scope ? menuOpen : void 0,
           title,
           children: [
-            visual !== "waiting" && bus.ui.isSpeech === true && on && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "dshvm-mic-dot", "data-kind": "vad", title: t("vadDetected") }),
-            bus.ui.error && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "dshvm-mic-dot", "data-kind": "error" }),
-            visual === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", className: "dshvm-spin", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: 12, cy: 12, r: 8, fill: "none", stroke: "currentColor", strokeWidth: 2, opacity: 0.25 }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M12 4a8 8 0 0 1 8 8", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" })
-            ] }) : visual === "ending" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M5.5 12.5l4.2 4.2 8.8-8.8", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }) }) : eqKind ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: eqKind === "out" ? "dshvm-eq dshvm-eq-out" : "dshvm-eq", "aria-hidden": "true", children: (eqKind === "out" ? [6, 10, 14, 10, 6] : [6, 12, 8]).map((h, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("i", { style: { height: h } }, i)) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { fill: "currentColor", d: "M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            visual !== "waiting" && bus.ui.isSpeech === true && on && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dshvm-mic-dot", "data-kind": "vad", title: t("vadDetected") }),
+            bus.ui.error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dshvm-mic-dot", "data-kind": "error" }),
+            visual === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", className: "dshvm-spin", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: 12, cy: 12, r: 8, fill: "none", stroke: "currentColor", strokeWidth: 2, opacity: 0.25 }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M12 4a8 8 0 0 1 8 8", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" })
+            ] }) : visual === "ending" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M5.5 12.5l4.2 4.2 8.8-8.8", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }) }) : eqKind ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: eqKind === "out" ? "dshvm-eq dshvm-eq-out" : "dshvm-eq", "aria-hidden": "true", children: (eqKind === "out" ? [6, 10, 14, 10, 6] : [6, 12, 8]).map((h, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", { style: { height: h } }, i)) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 24 24", width: 16, height: 16, "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { fill: "currentColor", d: "M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                 "path",
                 {
                   fill: "currentColor",
@@ -10834,7 +11846,7 @@ function MicButton({
                 }
               )
             ] }),
-            showTimer && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "dshvm-mic-timer", "aria-hidden": "true", children: [
+            showTimer && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dshvm-mic-timer", "aria-hidden": "true", children: [
               String(Math.floor(elapsed / 60)).padStart(2, "0"),
               ":",
               String(elapsed % 60).padStart(2, "0")
@@ -10842,7 +11854,7 @@ function MicButton({
           ]
         }
       ),
-      scope && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      scope && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
         "button",
         {
           ref: moreBtnRef,
@@ -10858,15 +11870,15 @@ function MicButton({
             menuTriggerRef.current = moreBtnRef.current;
             setMenuOpen((o) => !o);
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 16 16", width: 14, height: 14, "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: 3.5, cy: 8, r: 1.3, fill: "currentColor" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: 8, cy: 8, r: 1.3, fill: "currentColor" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: 12.5, cy: 8, r: 1.3, fill: "currentColor" })
+          children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", width: 14, height: 14, "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: 3.5, cy: 8, r: 1.3, fill: "currentColor" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: 8, cy: 8, r: 1.3, fill: "currentColor" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: 12.5, cy: 8, r: 1.3, fill: "currentColor" })
           ] })
         }
       )
     ] }),
-    menuOpen && scope && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+    menuOpen && scope && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
       MicMenu,
       {
         scope,
@@ -10885,7 +11897,7 @@ function MicButton({
         canReplayTurn: bus.canReplayTurn()
       }
     ),
-    micHint && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+    micHint && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
       "span",
       {
         "data-dshvm": "mic-hint",
@@ -10911,12 +11923,12 @@ function MicButton({
 }
 function VoiceStatusBar({ bus, sessionId }) {
   useLang();
-  const [b, setB] = (0, import_react3.useState)(() => ({ active: bus.activeSessionId, ui: bus.ui }));
-  const [elapsedSec, setElapsedSec] = (0, import_react3.useState)(0);
-  (0, import_react3.useEffect)(() => {
+  const [b, setB] = (0, import_react4.useState)(() => ({ active: bus.activeSessionId, ui: bus.ui }));
+  const [elapsedSec, setElapsedSec] = (0, import_react4.useState)(0);
+  (0, import_react4.useEffect)(() => {
     return bus.subscribe(setB);
   }, [bus]);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     if (b.active !== sessionId) {
       setElapsedSec(0);
       return;
@@ -10943,8 +11955,8 @@ function VoiceStatusBar({ bus, sessionId }) {
       bus.setNotice(t("diagCopyFailed"));
     }
   };
-  const [transcribingSec, setTranscribingSec] = (0, import_react3.useState)(0);
-  (0, import_react3.useEffect)(() => {
+  const [transcribingSec, setTranscribingSec] = (0, import_react4.useState)(0);
+  (0, import_react4.useEffect)(() => {
     if (b.ui.state !== "transcribing") {
       setTranscribingSec(0);
       return;
@@ -10953,7 +11965,7 @@ function VoiceStatusBar({ bus, sessionId }) {
     return () => clearInterval(id);
   }, [b.ui.state]);
   const isActive = b.active === sessionId;
-  if (!isActive || b.ui.boot?.showStatusBar === false) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, {});
+  if (!isActive || b.ui.boot?.showStatusBar === false) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, {});
   const manualBargeIn = b.ui.boot?.bargeInMode === "manual" || b.ui.bargeInDetectFallback === true;
   const stateText = b.ui.state === "loading-model" ? t("loadingModel") : b.ui.state === "transcribing" ? transcribingSec >= 2 ? t("recognizingSec").replace("{sec}", String(transcribingSec)) : t("recognizing") : b.ui.holding ? t("barHolding") : b.ui.state === "wake" ? t("sayWake").replace("{wake}", b.ui.wakeWord || t("wakeWord")) : b.ui.state === "speech" ? b.ui.mode === "hold" ? t("holdDots") : t("listening") : b.ui.playing ? manualBargeIn ? IS_MAC ? t("readingManualMac") : t("readingManual") : t("reading") : b.ui.turn === "agent-speaking" ? b.ui.ttsNotice || t("thinking") : b.ui.mode === "hold" ? IS_MAC ? t("barHoldMac") : t("barHold") : b.ui.mode === "once" ? t("barOnce") : t("barListening");
   const bars = Array.from({ length: WAVE_BARS }, (_, i) => b.ui.levels[i] ?? 0);
@@ -10984,7 +11996,7 @@ function VoiceStatusBar({ bus, sessionId }) {
   const displayText = b.ui.error ? b.ui.error : b.ui.sseDown ? t("sseReconnect") : b.ui.state === "loading-model" || b.ui.model ? b.ui.model ? `${t("loadingModel")} ${b.ui.model.file} ${b.ui.model.percent}%` : stateText : b.ui.holding ? b.ui.partial || stateText : b.ui.notice ? b.ui.notice : b.ui.idleWarn ? t("idleWarn30s") : b.ui.playing || b.ui.turn === "agent-speaking" ? stateText : b.ui.state === "wake" && b.ui.partial ? `${stateText} \xB7 ${b.ui.partial}` : b.ui.partial ? b.ui.partial : b.ui.ttsNotice ? b.ui.ttsNotice : stateText;
   const showAecBadge = b.ui.aecOff === true && b.ui.boot?.bargeInMode !== "manual";
   const hasBadges = b.ui.isSpeech === true || Boolean(b.ui.ttsNotice) || showAecBadge;
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
     "div",
     {
       "data-dshvm": "statusbar",
@@ -11005,8 +12017,8 @@ function VoiceStatusBar({ bus, sessionId }) {
         minWidth: 0
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "nowrap" }, children: [
-          botBars.some((v) => v > 0) && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "nowrap" }, children: [
+          botBars.some((v) => v > 0) && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "aria-hidden": "true",
@@ -11018,7 +12030,7 @@ function VoiceStatusBar({ bus, sessionId }) {
                 height: 14,
                 flexShrink: 0
               },
-              children: botBars.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              children: botBars.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                 "span",
                 {
                   className: "dshvm-bar-bot",
@@ -11032,7 +12044,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               ))
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "flex-end", gap: 2, height: 14, flexShrink: 0 }, children: bars.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "flex-end", gap: 2, height: 14, flexShrink: 0 }, children: bars.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               className: "dshvm-bar",
@@ -11044,7 +12056,7 @@ function VoiceStatusBar({ bus, sessionId }) {
             },
             i
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "data-dshvm": "status-text",
@@ -11062,7 +12074,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               children: b.ui.error || (b.ui.sseDown ? t("sseReconnect") : "") || b.ui.notice || (b.ui.idleWarn ? t("idleWarn30s") : "") || (b.ui.state === "transcribing" ? t("recognizing") : stateText)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "aria-hidden": "true",
@@ -11075,7 +12087,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               children: displayText
             }
           ),
-          elapsedSec > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+          elapsedSec > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
             "span",
             {
               "aria-hidden": "true",
@@ -11097,7 +12109,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "button",
             {
               type: "button",
@@ -11118,7 +12130,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               children: t("diagCopy")
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "button",
             {
               type: "button",
@@ -11141,8 +12153,8 @@ function VoiceStatusBar({ bus, sessionId }) {
             }
           )
         ] }),
-        hasBadges && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, minWidth: 0 }, children: [
-          b.ui.isSpeech === true && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        hasBadges && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, minWidth: 0 }, children: [
+          b.ui.isSpeech === true && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "aria-hidden": "true",
@@ -11160,7 +12172,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               children: t("vadDetected")
             }
           ),
-          b.ui.ttsNotice && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          b.ui.ttsNotice && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "aria-hidden": "true",
@@ -11181,7 +12193,7 @@ function VoiceStatusBar({ bus, sessionId }) {
               children: b.ui.ttsNotice
             }
           ),
-          showAecBadge && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          showAecBadge && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               "aria-hidden": "true",
@@ -11203,7 +12215,7 @@ function VoiceStatusBar({ bus, sessionId }) {
             }
           )
         ] }),
-        telParts.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        telParts.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
           "div",
           {
             "aria-hidden": "true",
@@ -11224,19 +12236,19 @@ function VoiceStatusBar({ bus, sessionId }) {
 }
 function VoiceOverlay({ bus }) {
   useLang();
-  const [b, setB] = (0, import_react3.useState)(() => ({ active: bus.activeSessionId, ui: bus.ui }));
-  const [expanded, setExpanded] = (0, import_react3.useState)(false);
-  (0, import_react3.useEffect)(() => {
+  const [b, setB] = (0, import_react4.useState)(() => ({ active: bus.activeSessionId, ui: bus.ui }));
+  const [expanded, setExpanded] = (0, import_react4.useState)(false);
+  (0, import_react4.useEffect)(() => {
     return bus.subscribe(setB);
   }, [bus]);
   const visible = (b.ui.playing || b.ui.captionLinger === true) && b.ui.boot?.showCaptions !== false;
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     if (!visible && expanded) {
       setExpanded(false);
       bus.holdCaptionLinger(false);
     }
   }, [visible, expanded, bus]);
-  if (!visible) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, {});
+  if (!visible) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, {});
   const history = b.ui.captionHistory ?? [];
   const pastItems = history.length > 1 ? history.slice(0, -1) : [];
   const currentText = b.ui.playingCaption ?? history[history.length - 1] ?? t("reading");
@@ -11251,7 +12263,7 @@ function VoiceOverlay({ bus }) {
     flexShrink: 0,
     pointerEvents: "auto"
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
     "div",
     {
       "data-dshvm": "caption-overlay",
@@ -11286,7 +12298,7 @@ function VoiceOverlay({ bus }) {
         animation: "dshvm-fadein 0.25s ease"
       },
       children: [
-        expanded && pastItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        expanded && pastItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
           "div",
           {
             "data-dshvm": "caption-history",
@@ -11302,11 +12314,11 @@ function VoiceOverlay({ bus }) {
               fontSize: "0.92em",
               color: "var(--dsw-alias-label-secondary, var(--dsw-alias-label-tertiary))"
             },
-            children: pastItems.map((line, idx) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { overflowWrap: "anywhere", wordBreak: "break-word", lineHeight: 1.45 }, children: line }, idx))
+            children: pastItems.map((line, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { overflowWrap: "anywhere", wordBreak: "break-word", lineHeight: 1.45 }, children: line }, idx))
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 10, minWidth: 0, overflowY: "auto", overscrollBehavior: "contain" }, children: [
-          b.ui.playing && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "flex-end", gap: 2, height: 12, flexShrink: 0 }, children: [0, 1, 2].map((i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 10, minWidth: 0, overflowY: "auto", overscrollBehavior: "contain" }, children: [
+          b.ui.playing && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "flex-end", gap: 2, height: 12, flexShrink: 0 }, children: [0, 1, 2].map((i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               className: "dshvm-eq-bar",
@@ -11321,7 +12333,7 @@ function VoiceOverlay({ bus }) {
             },
             i
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "span",
             {
               role: "status",
@@ -11339,7 +12351,7 @@ function VoiceOverlay({ bus }) {
             },
             currentText
           ),
-          pastItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          pastItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "button",
             {
               type: "button",
@@ -11354,7 +12366,7 @@ function VoiceOverlay({ bus }) {
               children: expanded ? t("captionHistoryHide") : t("captionHistoryOpen", { count: pastItems.length })
             }
           ),
-          b.ui.playing ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          b.ui.playing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "button",
             {
               type: "button",
@@ -11363,7 +12375,7 @@ function VoiceOverlay({ bus }) {
               style: pillBtnStyle,
               children: t("skipReading")
             }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "button",
             {
               type: "button",

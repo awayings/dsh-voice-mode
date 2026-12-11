@@ -85,7 +85,7 @@
 | 注册 MCP `voice_*` 工具 | Ready | 1-2 天 | `index.ts` 的 `export const inject`（`['webServer','settings','sessions']`，按符号定位；原写 `:121` 是 VOICE_SPOKEN_SECTION 声明，`:88` 是 `return 'unknown'`，以及 2026-10-21 前快照的 `:130`，均已漂移）+ `systemPrompt`（HEAD 无此字段，仅 `index.ts` 的 `system-prompt/assemble` 回调，需先加）——2026-10-21 R15-J 改按**符号锚**重锚 | 需 peer 实证 tools/jobs/agents 可达性 |
 | 设置卡 CardForm draft/validate 模式 | Ready | 150 行 | `settings-form.tsx:128`（历史时点） `function NumberField`（draft/commit/红框校验样板 `:143-193`；全文件 **1206 行**——PR #16 后 +19，原「1187 行」为重写前的旧值）+ `settings-form.tsx:357`（历史时点） SelectField / `:332` VoiceSelect（同类 draft 样板可仿）；旧 `250-330`/全文件 1240 行两处旧值均已漂移 | 无需求牵引推迟 |
 | 全局并发闸门 + AbortSignal 队列 | Ready | 80 行 | `index.ts:653`（历史时点） `export function apply`（与上一行同指同一入口；原写 `:88` 是 `return 'unknown'`，已漂移） | 无需求牵引推迟（与 tts-queue epoch 协同） |
-| `@deepseek-ai/dsh-llm` 运行时 API 接入（62 导出） | Ready | 1-2 天 | `index.ts:20` `import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'`（当前**仅 type-only**，无 runtime 导入）+ `index.ts:489-538` `export const Config`（原写 `:480-489` 跨 Config interface 尾与 schema 头） | 需先实测 62 导出挑有用的 |
+| `@deepseek-ai/dsh-llm` 运行时 API 接入（62 导出） | Ready | 1-2 天 | `index.ts:26` `import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'`（当前**仅 type-only**，无 runtime 导入）+ `index.ts:691` `export const Config` | 需先实测 62 导出挑有用的 |
 | 批 4 第二步：Edge `<mstts:express-as>` 注入 | 未实施 | 1-2 天 | ADR-0007「落地顺序」第 2 步 | 待用户需要时启动（msedge-tts 2.0.7 无 `style`，需 fork 或自拼 SSML） |
 | batch 4 I2：LLM prompt 注入 emotion 使用指引 | 未实施 | 待定 | `src/prompts.ts` 的 `spokenPrompt`（原名 `VOICE_SPOKEN_PROMPT`）+ host inject `systemPrompt` | 需先扩 host inject 加 systemPrompt |
 | batch 5 Q4：hold 1500ms 时长调整 | 未实施 | 待定 | hold 窗口 | 留批 6 真机观测，按真机数据调整 |

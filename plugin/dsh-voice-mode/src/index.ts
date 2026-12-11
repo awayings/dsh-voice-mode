@@ -47,6 +47,15 @@ import { dirname, join } from 'node:path'
 import { homedir } from 'node:os'
 import { rm } from 'node:fs/promises'
 import { createAsrRuntime, handleAsrRequest } from './asr-host.ts'
+import {
+  BENCH_MAX_SAMPLES,
+  collectBinary,
+  createBench,
+  decodePcm16,
+  type BenchCaptureMode,
+  type BenchKind,
+  type BenchNoise,
+} from './bench-host.ts'
 import { AsrReplacementSchema, createAsrReplacer, type AsrReplacement } from './asr-replacements.ts'
 import { SentenceSegmenter } from './segmenter.ts'
 import { EdgeTtsEngine, TtsQueue, listEdgeVoices, type TtsEngine } from './tts-queue.ts'
@@ -2570,6 +2579,194 @@ export function apply(ctx: Context, config: Config): void {
         }
         req.on('close', cleanup)
         res.on('close', cleanup)
+      },
+    }),
+  )
+
+  // --- 试验场（Test Bench）：环境噪声 / 串音的现场测量面 ---
+  //
+  // 定位：这是**测量工具**，不是识别链的一部分。它只借既有 AsrRuntime 做「真实链路
+  // 回放」（同一个 runtime、同一套 VAD 与端点确认窗口），因此测出来的数字就是线上
+  // 行为；本文件里 AEC / VAD / ASR 的任何行为都不因它改动。
+  //
+  // 数据落 <cacheDir>/../bench：与模型目录同级（同一个应用目录，整体备份/拷走即可
+  // 做二次分析）。不上数据库——素材量级是「几十条」，扁平的文件对用户更透明。
+  //
+  // 分析是**后台任务**：按实时节奏回放，耗时 ≈ 录音时长。长请求会被反代的读超时掐断，
+  // 故 POST /bench/analyze 立即返回，客户端轮询 /bench/list 拿进度与结果。
+  const benchDir = join(dirname(config.cacheDir), 'bench')
+  const bench = createBench({ dir: benchDir, asr })
+  /** 素材上行上限：120s × 16k × 2B + 余量（与 BENCH_MAX_SAMPLES 同源，勿各写一份）。 */
+  const BENCH_UPLOAD_MAX = BENCH_MAX_SAMPLES * 2 + 8192
+  /** 试验场查询参数（三次路由共用；畸形 URL 返回 null，由调用方回 400）。 */
+  const benchQuery = (req: IncomingMessage): URLSearchParams | null => {
+    try {
+      return new URL(req.url ?? '/', 'http://localhost').searchParams
+    } catch {
+      return null
+    }
+  }
+  /** 试验场守卫：回环 + 跨源 + 方法。返回 true 表示已响应、调用方应 return。 */
+  const benchGuard = (req: IncomingMessage, res: ServerResponse, method: 'GET' | 'POST'): boolean => {
+    if (denyNonLoopback(req, res)) return true
+    if (denyCrossOrigin(req, res)) return true
+    if (req.method !== method) {
+      res.setHeader('allow', method)
+      respondJson(res, 405, { code: 'method_not_allowed', error: `${method} required` })
+      return true
+    }
+    return false
+  }
+
+  ctx.effect(() =>
+    ctx.webServer.register({
+      kind: 'exact',
+      path: `${base}/bench/list`,
+      handler: (req: IncomingMessage, res: ServerResponse) => {
+        if (benchGuard(req, res, 'GET')) return
+        void bench
+          .list()
+          .then((items) => respondJson(res, 200, { dir: benchDir, items, jobs: bench.jobs() }))
+          .catch(() => respondJson(res, 500, { code: 'internal', error: 'list failed' }))
+      },
+    }),
+  )
+
+  // 素材上行：body 为裸 Int16LE PCM（不是 JSON/base64）——录音是 MB 级，base64 白多
+  // 33% 体积；元数据走 query（场所/类型/参考文本都是短文本）。落盘即转标准 wav。
+  ctx.effect(() =>
+    ctx.webServer.register({
+      kind: 'exact',
+      path: `${base}/bench/save`,
+      handler: (req: IncomingMessage, res: ServerResponse) => {
+        if (benchGuard(req, res, 'POST')) return
+        if (!limiter.hit('bench:save', 20, 60000)) {
+          respondJson(res, 429, { code: 'rate_limited', error: 'rate limited' })
+          return
+        }
+        const q = benchQuery(req)
+        if (!q) {
+          respondJson(res, 400, { code: 'bad_request', error: 'malformed url' })
+          return
+        }
+        collectBinary(
+          req,
+          BENCH_UPLOAD_MAX,
+          () => respondJson(res, 413, { code: 'payload_too_large', error: 'recording too large' }),
+          (buf) => {
+            // 枚举值在这里只做形态收窄，合法性由 bench.save 的 pick() 兜底（非法值落 other/chain）。
+            void bench
+              .save({
+                place: q.get('place') ?? '',
+                noise: (q.get('noise') ?? 'other') as BenchNoise,
+                kind: (q.get('kind') ?? 'noise') as BenchKind,
+                reference: q.get('reference') ?? '',
+                note: q.get('note') ?? '',
+                captureMode: (q.get('mode') ?? 'chain') as BenchCaptureMode,
+                pcm: decodePcm16(buf),
+              })
+              .then((item) => respondJson(res, 200, { item }))
+              .catch((e: unknown) =>
+                respondJson(res, 400, {
+                  code: 'bad_request',
+                  error: e instanceof Error ? e.message : 'save failed',
+                }),
+              )
+          },
+        )
+      },
+    }),
+  )
+
+  // 分析：立即返回，后台按实时节奏回放。同一时刻只允许一条（runtime 共享，并发会互相
+  // 抢解码线程并让 RTF 失真）——占用中回 429，客户端几秒后重试即可。
+  ctx.effect(() =>
+    ctx.webServer.register({
+      kind: 'exact',
+      path: `${base}/bench/analyze`,
+      handler: (req: IncomingMessage, res: ServerResponse) => {
+        if (benchGuard(req, res, 'POST')) return
+        if (!limiter.hit('bench:analyze', 12, 60000)) {
+          respondJson(res, 429, { code: 'rate_limited', error: 'rate limited' })
+          return
+        }
+        const q = benchQuery(req)
+        if (!q) {
+          respondJson(res, 400, { code: 'bad_request', error: 'malformed url' })
+          return
+        }
+        const id = q.get('id') ?? ''
+        // pace 缺省 = 实时（端点次数可信）；pace=0 = 全速（只关心文本/漏字，端点次数不可信）。
+        const paceRaw = q.get('pace')
+        const paceMs = paceRaw === null ? undefined : Math.max(0, Math.min(2000, Number(paceRaw) || 0))
+        void bench
+          .analyze(id, paceMs === undefined ? {} : { paceMs })
+          .then((r) => {
+            if (r.busy) {
+              respondJson(res, 429, { code: 'rate_limited', error: 'another analysis is running' })
+              return
+            }
+            if (!r.started) {
+              respondJson(res, 404, { code: 'bad_request', error: 'unknown recording id' })
+              return
+            }
+            respondJson(res, 200, { started: true, jobs: bench.jobs() })
+          })
+          .catch(() => respondJson(res, 500, { code: 'internal', error: 'analyze failed' }))
+      },
+    }),
+  )
+
+  // 回放：直接把 wav 字节下发，浏览器 <audio> 或下载都能用（测量素材要能听才能判断）。
+  ctx.effect(() =>
+    ctx.webServer.register({
+      kind: 'exact',
+      path: `${base}/bench/audio`,
+      handler: (req: IncomingMessage, res: ServerResponse) => {
+        if (benchGuard(req, res, 'GET')) return
+        const q = benchQuery(req)
+        if (!q) {
+          respondJson(res, 400, { code: 'bad_request', error: 'malformed url' })
+          return
+        }
+        void bench
+          .readWav(q.get('id') ?? '')
+          .then((data) => {
+            if (!data) {
+              respondJson(res, 404, { code: 'bad_request', error: 'unknown recording id' })
+              return
+            }
+            res.writeHead(200, {
+              'content-type': 'audio/wav',
+              'content-length': String(data.length),
+              'cache-control': 'no-store',
+            })
+            res.end(data)
+          })
+          .catch(() => respondJson(res, 500, { code: 'internal', error: 'read failed' }))
+      },
+    }),
+  )
+
+  ctx.effect(() =>
+    ctx.webServer.register({
+      kind: 'exact',
+      path: `${base}/bench/delete`,
+      handler: (req: IncomingMessage, res: ServerResponse) => {
+        if (benchGuard(req, res, 'POST')) return
+        if (!limiter.hit('bench:delete', 60, 60000)) {
+          respondJson(res, 429, { code: 'rate_limited', error: 'rate limited' })
+          return
+        }
+        const q = benchQuery(req)
+        if (!q) {
+          respondJson(res, 400, { code: 'bad_request', error: 'malformed url' })
+          return
+        }
+        void bench
+          .remove(q.get('id') ?? '')
+          .then((ok) => respondJson(res, 200, { ok }))
+          .catch(() => respondJson(res, 500, { code: 'internal', error: 'delete failed' }))
       },
     }),
   )

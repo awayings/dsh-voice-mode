@@ -2,6 +2,8 @@ test/verify-dual.test.mjs
 test/check-lib-drift.test.mjs
 test/check-doc-anchors.test.mjs
 test/segmenter.test.mjs
+test/bench-host.test.mjs
+test/bench-samples.test.mjs
 test/aec.test.mjs
 test/download.test.mjs
 test/endpoint.test.mjs

@@ -1,10 +1,10 @@
-globalThis.__DSHVM_BUILD_TAG__ = "57597c3";
+globalThis.__DSHVM_BUILD_TAG__ = "b6f1c0c";
 
 // src/index.ts
 import z2 from "@deepseek-ai/schemastery";
-import { dirname as dirname2, join as join5 } from "node:path";
+import { dirname as dirname2, join as join6 } from "node:path";
 import { homedir as homedir2 } from "node:os";
-import { rm } from "node:fs/promises";
+import { rm as rm2 } from "node:fs/promises";
 
 // src/asr-host.ts
 import { statSync } from "node:fs";
@@ -2514,6 +2514,324 @@ function handleAsrRequest(asr, activeSessionId, req, res) {
   });
 }
 
+// src/bench-host.ts
+import { mkdir as mkdir2, readdir as readdir2, readFile as readFile2, rm, writeFile as writeFile2 } from "node:fs/promises";
+import { join as join3 } from "node:path";
+var BENCH_RATE = 16e3;
+var BENCH_CHUNK = 1024;
+var BENCH_MAX_SAMPLES = BENCH_RATE * 120;
+var BENCH_MAX_ANALYZE_SAMPLES = BENCH_RATE * 60;
+var NOISES = ["quiet", "talk", "media", "fan", "other"];
+var KINDS = ["noise", "speech"];
+var MODES = ["chain", "raw"];
+var ID_RE = /^b-[0-9a-z]{1,16}-[0-9a-z]{1,24}$/;
+var idSalt = 0;
+function randSuffix() {
+  return Math.random().toString(36).slice(2, 8).padEnd(6, "0");
+}
+function makeId(now) {
+  idSalt = (idSalt + 1) % 1679616;
+  const stamp = now.toString(36);
+  const salt = idSalt.toString(36).padStart(4, "0");
+  return `b-${stamp}-${salt}${randSuffix()}`;
+}
+function normalizeForCer(text) {
+  return text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+}
+function editDistance(a, b) {
+  const left = Array.from(a);
+  const right = Array.from(b);
+  if (left.length === 0) return right.length;
+  if (right.length === 0) return left.length;
+  let prev = new Array(right.length + 1);
+  let cur = new Array(right.length + 1);
+  for (let j = 0; j <= right.length; j++) prev[j] = j;
+  for (let i = 1; i <= left.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= right.length; j++) {
+      const cost = left[i - 1] === right[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const swap = prev;
+    prev = cur;
+    cur = swap;
+  }
+  return prev[right.length];
+}
+function cerOf(reference, hypothesis) {
+  const ref = normalizeForCer(reference);
+  const hyp = normalizeForCer(hypothesis);
+  if (ref.length === 0) return { cer: null, dist: editDistance(ref, hyp), refLen: 0 };
+  const dist = editDistance(ref, hyp);
+  return { cer: dist / ref.length, dist, refLen: ref.length };
+}
+function encodePcm16(pcm) {
+  const out = Buffer.allocUnsafe(pcm.length * 2);
+  for (let i = 0; i < pcm.length; i++) {
+    const v = Math.max(-1, Math.min(1, pcm[i]));
+    out.writeInt16LE(Math.round(v < 0 ? v * 32768 : v * 32767), i * 2);
+  }
+  return out;
+}
+function decodePcm16(buf) {
+  const n = Math.floor(buf.length / 2);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = buf.readInt16LE(i * 2) / 32768;
+  return out;
+}
+function encodeWav(pcm) {
+  const data = encodePcm16(pcm);
+  const head = Buffer.alloc(44);
+  head.write("RIFF", 0, "ascii");
+  head.writeUInt32LE(36 + data.length, 4);
+  head.write("WAVE", 8, "ascii");
+  head.write("fmt ", 12, "ascii");
+  head.writeUInt32LE(16, 16);
+  head.writeUInt16LE(1, 20);
+  head.writeUInt16LE(1, 22);
+  head.writeUInt32LE(BENCH_RATE, 24);
+  head.writeUInt32LE(BENCH_RATE * 2, 28);
+  head.writeUInt16LE(2, 32);
+  head.writeUInt16LE(16, 34);
+  head.write("data", 36, "ascii");
+  head.writeUInt32LE(data.length, 40);
+  return Buffer.concat([head, data]);
+}
+function decodeWav(buf) {
+  if (buf.length < 44) return null;
+  if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WAVE") return null;
+  if (buf.readUInt16LE(20) !== 1 || buf.readUInt16LE(34) !== 16) return null;
+  let off = 12;
+  while (off + 8 <= buf.length) {
+    const id = buf.toString("ascii", off, off + 4);
+    const size = buf.readUInt32LE(off + 4);
+    const body = off + 8;
+    if (id === "data") {
+      const end = Math.min(body + size, buf.length);
+      return decodePcm16(buf.subarray(body, end));
+    }
+    off = body + size + size % 2;
+  }
+  return null;
+}
+function clampText(v, max) {
+  const s = typeof v === "string" ? v : "";
+  return s.length > max ? s.slice(0, max) : s;
+}
+function pick(v, allowed, fallback) {
+  return typeof v === "string" && allowed.includes(v) ? v : fallback;
+}
+function createBench(deps) {
+  const now = deps.now ?? (() => Date.now());
+  const sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const dir = deps.dir;
+  const active = /* @__PURE__ */ new Map();
+  const jsonPath = (id) => join3(dir, `${id}.json`);
+  const wavFile = (id) => join3(dir, `${id}.wav`);
+  const ensureDir = () => mkdir2(dir, { recursive: true });
+  const readEntry = async (id) => {
+    if (!ID_RE.test(id)) return null;
+    try {
+      const raw = JSON.parse(await readFile2(jsonPath(id), "utf8"));
+      if (!raw || raw.id !== id) return null;
+      return raw;
+    } catch {
+      return null;
+    }
+  };
+  const writeEntry = async (entry) => {
+    await writeFile2(jsonPath(entry.id), JSON.stringify(entry, null, 2), { encoding: "utf8", mode: 384 });
+  };
+  const list = async () => {
+    let names = [];
+    try {
+      names = await readdir2(dir);
+    } catch {
+      return [];
+    }
+    const out = [];
+    for (const name2 of names) {
+      if (!name2.endsWith(".json")) continue;
+      const entry = await readEntry(name2.slice(0, -5));
+      if (entry) out.push(entry);
+    }
+    out.sort((a, b) => b.createdAt - a.createdAt);
+    return out;
+  };
+  const save = async (input) => {
+    const pcm = input.pcm;
+    if (!(pcm instanceof Float32Array) || pcm.length === 0) throw new Error("empty pcm");
+    if (pcm.length > BENCH_MAX_SAMPLES) throw new Error("recording too long");
+    const at = now();
+    const entry = {
+      id: makeId(at),
+      createdAt: at,
+      place: clampText(input.place, 120).trim(),
+      noise: pick(input.noise, NOISES, "other"),
+      kind: pick(input.kind, KINDS, "noise"),
+      reference: clampText(input.reference, 2e3).trim(),
+      note: clampText(input.note, 500).trim(),
+      captureMode: pick(input.captureMode, MODES, "chain"),
+      durationMs: Math.round(pcm.length / BENCH_RATE * 1e3),
+      analysis: null
+    };
+    await ensureDir();
+    await writeFile2(wavFile(entry.id), encodeWav(pcm), { mode: 384 });
+    await writeEntry(entry);
+    return entry;
+  };
+  const readWav = async (id) => {
+    if (!ID_RE.test(id)) return null;
+    try {
+      return await readFile2(wavFile(id));
+    } catch {
+      return null;
+    }
+  };
+  const wavPath = async (id) => {
+    const buf = await readWav(id);
+    return buf ? wavFile(id) : null;
+  };
+  const remove = async (id) => {
+    const entry = await readEntry(id);
+    if (!entry) return false;
+    active.delete(id);
+    for (const p2 of [jsonPath(id), wavFile(id)]) {
+      try {
+        await rm(p2);
+      } catch {
+      }
+    }
+    return true;
+  };
+  const runAnalysis = async (entry, opts) => {
+    const wav = await readWav(entry.id);
+    if (!wav) return null;
+    const pcm = decodeWav(wav);
+    if (!pcm || pcm.length === 0) return null;
+    const truncated = pcm.length > BENCH_MAX_ANALYZE_SAMPLES;
+    const audio = truncated ? pcm.subarray(0, BENCH_MAX_ANALYZE_SAMPLES) : pcm;
+    const paceMs = opts.paceMs ?? Math.round(BENCH_CHUNK / BENCH_RATE * 1e3);
+    const sid = `bench-${entry.id}-${randSuffix()}`;
+    const startedAt = now();
+    const transcripts = [];
+    let endpoints = 0;
+    let onsets = 0;
+    let speechFrames = 0;
+    let firstTextMs = null;
+    let prevSpeech = false;
+    let segStart = 0;
+    let epoch = 0;
+    try {
+      for (let i = Math.min(BENCH_CHUNK, audio.length); i <= audio.length; i += BENCH_CHUNK) {
+        const cur = audio.subarray(segStart, i);
+        const r = await deps.asr.feed(sid, cur, false, 0, epoch, true);
+        if (r.isSpeech === true) {
+          speechFrames++;
+          if (!prevSpeech) onsets++;
+          prevSpeech = true;
+        } else if (r.isSpeech === false) {
+          prevSpeech = false;
+        }
+        if (firstTextMs === null && r.text) firstTextMs = now() - startedAt;
+        if (r.endpoint) {
+          const fin = await deps.asr.feed(sid, audio.subarray(segStart, i), true, 0, epoch, true);
+          if (fin.text) transcripts.push(fin.text);
+          endpoints++;
+          epoch++;
+          segStart = i;
+        }
+        opts.onProgress?.(Math.min(1, i / audio.length));
+        if (paceMs > 0) await sleep(paceMs);
+      }
+      if (segStart < audio.length) {
+        const fin = await deps.asr.feed(sid, audio.subarray(segStart, audio.length), true, 0, epoch, true);
+        if (fin.text) transcripts.push(fin.text);
+      }
+    } catch {
+      return null;
+    } finally {
+      deps.asr.reset(sid);
+    }
+    const wallMs = now() - startedAt;
+    const text = transcripts.join("");
+    const { cer, dist, refLen } = cerOf(entry.reference, text);
+    return {
+      at: now(),
+      text,
+      cer,
+      refLen,
+      dist,
+      endpoints,
+      onsets,
+      speechMs: Math.round(speechFrames * BENCH_CHUNK * 1e3 / BENCH_RATE),
+      firstTextMs,
+      audioMs: Math.round(audio.length / BENCH_RATE * 1e3),
+      wallMs,
+      rtf: audio.length > 0 ? wallMs / (audio.length / BENCH_RATE * 1e3) : 0,
+      paceMs,
+      truncated
+    };
+  };
+  const analyzeNow = async (id, opts = {}) => {
+    const entry = await readEntry(id);
+    if (!entry) return null;
+    const analysis = await runAnalysis(entry, opts);
+    if (!analysis) return null;
+    const fresh = await readEntry(id);
+    if (!fresh) return null;
+    fresh.analysis = analysis;
+    await writeEntry(fresh);
+    return analysis;
+  };
+  const analyze = async (id, opts = {}) => {
+    if (active.size > 0) {
+      const running = active.keys().next().value;
+      return { started: false, busy: running ?? "" };
+    }
+    const entry = await readEntry(id);
+    if (!entry) return { started: false, busy: "" };
+    const job = { id, startedAt: now(), progress: 0 };
+    active.set(id, job);
+    const progress = opts.onProgress;
+    void analyzeNow(id, {
+      ...opts,
+      onProgress: (p2) => {
+        job.progress = p2;
+        progress?.(p2);
+      }
+    }).catch(() => null).finally(() => {
+      active.delete(id);
+    });
+    return { started: true };
+  };
+  const jobs = () => [...active.values()];
+  return { list, save, read: readEntry, wavPath, readWav, remove, analyze, jobs, analyzeNow };
+}
+function collectBinary(req, maxBytes, onTooLarge, onBody) {
+  const chunks = [];
+  let received = 0;
+  let tooLarge = false;
+  req.on("data", (c) => {
+    if (tooLarge) return;
+    received += c.length;
+    if (received > maxBytes) {
+      tooLarge = true;
+      onTooLarge();
+      req.pause();
+      req.once("close", () => req.destroy());
+      return;
+    }
+    chunks.push(c);
+  });
+  req.on("end", () => {
+    if (tooLarge) return;
+    onBody(Buffer.concat(chunks));
+  });
+  req.on("error", () => {
+  });
+}
+
 // src/asr-replacements.ts
 import z from "@deepseek-ai/schemastery";
 var AsrReplacementSchema = z.object({
@@ -3129,7 +3447,7 @@ function resolveNativeRuntime(opts = {}) {
 
 // src/tts-local.ts
 import { fileURLToPath as fileURLToPath2 } from "node:url";
-import { join as join3 } from "node:path";
+import { join as join4 } from "node:path";
 import { statSync as statSync2 } from "node:fs";
 var TTS_MODEL_REPO = "csukuangfj/sherpa-onnx-vits-zh-ll";
 var KOKORO_MODEL_DIR_INT8 = "csukuangfj/kokoro-int8-multi-lang-v1_1";
@@ -3190,12 +3508,12 @@ function pcmToWav(pcm, sampleRate) {
 var VITS_SPEC = {
   files: TTS_MODEL_FILES,
   workerPaths: (dir) => ({
-    model: join3(dir, "model.onnx"),
-    lexicon: join3(dir, "lexicon.txt"),
-    tokens: join3(dir, "tokens.txt"),
-    date: join3(dir, "date.fst"),
-    phone: join3(dir, "phone.fst"),
-    number: join3(dir, "number.fst")
+    model: join4(dir, "model.onnx"),
+    lexicon: join4(dir, "lexicon.txt"),
+    tokens: join4(dir, "tokens.txt"),
+    date: join4(dir, "date.fst"),
+    phone: join4(dir, "phone.fst"),
+    number: join4(dir, "number.fst")
   }),
   defaultVoice: "suyingxue",
   toSid: voiceToSid
@@ -3211,14 +3529,14 @@ var KOKORO_SHARED_FILES = [
   { file: "phone-zh.fst", sha256: "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7" }
 ];
 var kokoroWorkerPaths = (dir, modelFile) => ({
-  model: join3(dir, modelFile),
-  voices: join3(dir, "voices.bin"),
-  tokens: join3(dir, "tokens.txt"),
-  dataDir: join3(dir, "espeak-ng-data"),
-  lexicon: [join3(dir, "lexicon-us-en.txt"), join3(dir, "lexicon-zh.txt")].join(","),
-  date: join3(dir, "date-zh.fst"),
-  phone: join3(dir, "phone-zh.fst"),
-  number: join3(dir, "number-zh.fst"),
+  model: join4(dir, modelFile),
+  voices: join4(dir, "voices.bin"),
+  tokens: join4(dir, "tokens.txt"),
+  dataDir: join4(dir, "espeak-ng-data"),
+  lexicon: [join4(dir, "lexicon-us-en.txt"), join4(dir, "lexicon-zh.txt")].join(","),
+  date: join4(dir, "date-zh.fst"),
+  phone: join4(dir, "phone-zh.fst"),
+  number: join4(dir, "number-zh.fst"),
   lang: ""
 });
 function kokoroSpec(model) {
@@ -3246,7 +3564,7 @@ function createSherpaLocalEngine(options) {
   const kokoroModel = options.model ?? "int8";
   const spec = options.kind === "kokoro" ? kokoroSpec(kokoroModel) : VITS_SPEC;
   const repoName = options.kind === "kokoro" ? kokoroModelDir(kokoroModel) : TTS_MODEL_REPO;
-  const repoDir = join3(cacheDir, repoName);
+  const repoDir = join4(cacheDir, repoName);
   const workerPath = fileURLToPath2(new URL("./tts-vits-worker.cjs", import.meta.url));
   let child = null;
   let childInit = false;
@@ -3431,7 +3749,7 @@ function createSherpaLocalEngine(options) {
     },
     status() {
       const files = spec.files.map((f) => {
-        const p2 = join3(repoDir, f.file);
+        const p2 = join4(repoDir, f.file);
         let exists = false;
         let size = 0;
         try {
@@ -4032,7 +4350,91 @@ var en = {
   previewEngine: "Preview failed: engine not ready (local model downloading, init failed, or worker crashed) \u2014 retry later or check TTS status in settings",
   previewText: "Preview failed: the engine produced empty audio (voice and language may not match) \u2014 pick another voice",
   voiceHintChineseVoice: "Note: this is a Chinese voice. For English replies, pick an English voice (en-\u2026) from the list.",
-  voiceHintEnglishVoice: "Note: this is an English voice and reads Chinese replies poorly. For Chinese conversations, pick a Chinese voice (zh-\u2026)."
+  voiceHintEnglishVoice: "Note: this is an English voice and reads Chinese replies poorly. For Chinese conversations, pick a Chinese voice (zh-\u2026).",
+  // ── Test bench (on-site noise / cross-talk measurement page) ──
+  benchNav: "Test bench",
+  benchTitle: "Test bench",
+  benchSubtitle: "Record real-world audio, replay it through the real recognition chain, and judge background noise and cross-talk with numbers. Measurement only \u2014 recognition behaviour is untouched.",
+  benchRefresh: "Refresh",
+  benchTabBaseline: "Noise baseline",
+  benchHelpTitle: "How to use (read this once)",
+  benchHelpStep1: 'Fill in "Place" and "Noise type", e.g. "home office \xB7 quiet". Record at least 3 takes per conclusion, and another round at a different time of day if you want it to hold.',
+  benchHelpStep2: "Pick the sample type: pure noise = nobody speaks (measures false triggers); speech = you talk normally (measures accuracy \u2014 read-aloud texts are provided, no typing needed).",
+  benchHelpStep3: 'Press "Start recording", speak, then press "Stop recording". Listen back, and if it sounds right press "Save and analyze".',
+  benchHelpStep4: "Analysis replays in the background at real-time speed (about as long as the recording). When it finishes the table shows the error rate and the counts. Repeat in another place to build the comparison.",
+  benchHelpMetricTitle: "What the numbers mean",
+  benchHelpMetricCer: "Error rate: edit distance between the transcript and the reference text, divided by the reference length. Lower is better; 0% is perfect.",
+  benchHelpMetricOnsets: "Speech onsets: how many times the chain decided someone started talking. On a pure-noise sample this is the false-trigger count \u2014 lower is better.",
+  benchHelpMetricEndpoints: "Endpoints: how many times the chain decided a sentence was finished. Background noise in the middle splits one sentence into several; a high count means segmentation is being pushed around.",
+  benchHelpMetricRtf: "Real-time factor: analysis time divided by audio duration. Around 1.0 means it kept up with real time; well above 1 means the machine was busy during replay.",
+  benchHelpPlanTitle: "Suggested sampling plan (at least 3 takes each)",
+  benchHelpPlanQuiet: "Quiet room: the baseline every other environment is compared against.",
+  benchHelpPlanTalk: "Someone talking nearby: cross-talk, the case most likely to capture other people.",
+  benchHelpPlanMedia: "TV / music / podcast: continuous speech in the background, tests whether VAD gets pulled off course.",
+  benchHelpPlanFan: "Fan / air conditioning / traffic: steady noise, tests whether the front end is swamped by the noise floor.",
+  benchHelpDataDir: "Data directory:",
+  benchPlaceLabel: "Place",
+  benchPlacePlaceholder: "e.g. home office",
+  benchPlaceUnknown: "Unnamed place",
+  benchNoiseLabel: "Noise type",
+  benchNoiseQuiet: "Quiet",
+  benchNoiseTalk: "People talking",
+  benchNoiseMedia: "TV / music",
+  benchNoiseFan: "Fan / AC",
+  benchNoiseOther: "Other",
+  benchKindLabel: "Sample type",
+  benchKindNoise: "Pure noise (nobody speaks)",
+  benchKindSpeech: "Speech sample",
+  benchKindNoiseHint: "Pure-noise sample: record 10\u201320 seconds of the room without speaking. This measures false triggers \u2014 the ideal result is 0.",
+  benchKindSpeechHint: "Speech sample: pick one of the read-aloud texts below and read it normally; the original text is used automatically to compute the error rate. Keep the same text for a fair comparison.",
+  benchModeLabel: "Capture profile",
+  benchModeChain: "Same as voice mode",
+  benchModeRaw: "Raw (all processing off)",
+  benchModeHint: 'The profile decides whether you measure what voice mode actually receives or the raw sound the browser has not processed yet. Keep "Same as voice mode" unless you are comparing the two.',
+  benchReferenceLabel: "Reference text",
+  benchReferencePlaceholder: "Type what you said here; it is used to compute the error rate",
+  benchSampleLabel: "Read-aloud text",
+  benchSampleNext: "Another one",
+  benchSampleCustom: "Custom text",
+  benchSampleUsePreset: "Back to presets",
+  benchSampleTaken: "~{seconds}s",
+  benchSampleCustomHint: "Use this to read your own material; the text is used as-is as the reference for the error rate.",
+  benchSampleChanged: "Read-aloud text changed \u2014 record again with the new text.",
+  benchNoteLabel: "Notes",
+  benchNotePlaceholder: "e.g. AC on medium, window closed",
+  benchRecordStart: "Start recording",
+  benchRecordStop: "Stop recording",
+  benchRecording: "Recording",
+  benchDuration: "Duration",
+  benchSaving: "Saving\u2026",
+  benchSaveAnalyze: "Save and analyze",
+  benchRerecord: "Record again",
+  benchTooShort: "Recording too short and discarded \u2014 record at least half a second.",
+  benchMaxReached: "Reached the 120-second limit for one take; stopped and kept it automatically.",
+  benchMicDenied: "Microphone blocked: allow microphone access in the browser address bar.",
+  benchMicUnavailable: "Microphone unavailable or failed to initialize.",
+  benchSaveFailed: "Save failed: ",
+  benchAnalyzeBusy: "Another analysis is already running \u2014 wait for it to finish and retry.",
+  benchAnalyzeFailed: "The operation failed \u2014 please retry.",
+  benchAnalyzing: "Analyzing",
+  benchAnalyze: "Analyze",
+  benchReanalyze: "Analyze again",
+  benchDelete: "Delete",
+  benchListTitle: "Recordings",
+  benchEmpty: "No recordings yet. Record one to start.",
+  benchSummaryTitle: "Compare by place",
+  benchSummaryEmpty: "Nothing to compare yet \u2014 the summary appears here once an analysis finishes.",
+  benchSummaryCount: "Takes",
+  benchColTime: "Time",
+  benchColPlace: "Place",
+  benchColDuration: "Length",
+  benchColCer: "Error rate",
+  benchColOnsets: "Onsets",
+  benchColEndpoints: "Endpoints",
+  benchColFirstText: "First text",
+  benchNoText: "(nothing recognized)",
+  benchNoReference: "no reference text, error rate unavailable",
+  benchTruncated: "first 60 s only"
 };
 
 // src/llm-correct.ts
@@ -4869,11 +5271,11 @@ var MimoTtsEngine2 = class {
 // src/settings-store.ts
 import { chmodSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join as join4 } from "node:path";
+import { dirname, join as join5 } from "node:path";
 var SETTINGS_FILE_NAME = "voice-mode.settings.json";
 function settingsFilePath(profileHome) {
-  const home = typeof profileHome === "string" && profileHome ? profileHome : process.env.DSH_HOME || join4(homedir(), ".dsh");
-  return join4(home, SETTINGS_FILE_NAME);
+  const home = typeof profileHome === "string" && profileHome ? profileHome : process.env.DSH_HOME || join5(homedir(), ".dsh");
+  return join5(home, SETTINGS_FILE_NAME);
 }
 function pickKnownKeys(input, keys) {
   const out = {};
@@ -4960,7 +5362,7 @@ function parseLegacyVoiceSection(text) {
 function readLegacyVoiceSettings(dir, keys) {
   for (const name2 of ["settings.yaml", "settings.yaml.imported"]) {
     try {
-      const parsed = parseLegacyVoiceSection(readFileSync(join4(dir, name2), "utf8"));
+      const parsed = parseLegacyVoiceSection(readFileSync(join5(dir, name2), "utf8"));
       const picked = pickKnownKeys(parsed, keys);
       if (Object.keys(picked).length > 0) return picked;
     } catch {
@@ -5003,7 +5405,7 @@ var respondJson2 = (res, status, payload) => {
 var VOICE_SPOKEN_SECTION = "voice-mode:spoken-format";
 var VOICE_SPOKEN_SECTION_ORDER = 10300;
 var inject = ["webServer", "settings", "sessions"];
-var defaultModelCacheDir = () => process.platform === "win32" ? join5(process.env.LOCALAPPDATA ?? join5(homedir2(), "AppData", "Local"), "dsh-voice-mode", "models") : join5(homedir2(), ".cache", "dsh-voice-mode", "models");
+var defaultModelCacheDir = () => process.platform === "win32" ? join6(process.env.LOCALAPPDATA ?? join6(homedir2(), "AppData", "Local"), "dsh-voice-mode", "models") : join6(homedir2(), ".cache", "dsh-voice-mode", "models");
 var VOICE_SETTINGS_DEFAULTS = {
   ttsEngine: "edge",
   kokoroModel: "int8",
@@ -6162,8 +6564,8 @@ function apply(ctx, config) {
             respondJson2(res, 400, { code: "bad_request", error: "invalid json" });
             return;
           }
-          const dirs = engine === "kokoro" ? [kokoroModelDir("int8"), kokoroModelDir("fp32")].map((d) => join5(config.cacheDir, d)) : [join5(config.cacheDir, TTS_MODEL_REPO)];
-          void Promise.all(dirs.map((dir) => rm(dir, { recursive: true, force: true }))).then(() => {
+          const dirs = engine === "kokoro" ? [kokoroModelDir("int8"), kokoroModelDir("fp32")].map((d) => join6(config.cacheDir, d)) : [join6(config.cacheDir, TTS_MODEL_REPO)];
+          void Promise.all(dirs.map((dir) => rm2(dir, { recursive: true, force: true }))).then(() => {
             if (engineKind === engine) {
               queue.setEngine(makeEngine(engine));
               queue.updateVoice(vset.voice, vset.rate);
@@ -6582,6 +6984,152 @@ data: ${JSON.stringify(payload)}
         };
         req.on("close", cleanup);
         res.on("close", cleanup);
+      }
+    })
+  );
+  const benchDir = join6(dirname2(config.cacheDir), "bench");
+  const bench = createBench({ dir: benchDir, asr });
+  const BENCH_UPLOAD_MAX = BENCH_MAX_SAMPLES * 2 + 8192;
+  const benchQuery = (req) => {
+    try {
+      return new URL(req.url ?? "/", "http://localhost").searchParams;
+    } catch {
+      return null;
+    }
+  };
+  const benchGuard = (req, res, method) => {
+    if (denyNonLoopback(req, res)) return true;
+    if (denyCrossOrigin(req, res)) return true;
+    if (req.method !== method) {
+      res.setHeader("allow", method);
+      respondJson2(res, 405, { code: "method_not_allowed", error: `${method} required` });
+      return true;
+    }
+    return false;
+  };
+  ctx.effect(
+    () => ctx.webServer.register({
+      kind: "exact",
+      path: `${base}/bench/list`,
+      handler: (req, res) => {
+        if (benchGuard(req, res, "GET")) return;
+        void bench.list().then((items) => respondJson2(res, 200, { dir: benchDir, items, jobs: bench.jobs() })).catch(() => respondJson2(res, 500, { code: "internal", error: "list failed" }));
+      }
+    })
+  );
+  ctx.effect(
+    () => ctx.webServer.register({
+      kind: "exact",
+      path: `${base}/bench/save`,
+      handler: (req, res) => {
+        if (benchGuard(req, res, "POST")) return;
+        if (!limiter.hit("bench:save", 20, 6e4)) {
+          respondJson2(res, 429, { code: "rate_limited", error: "rate limited" });
+          return;
+        }
+        const q = benchQuery(req);
+        if (!q) {
+          respondJson2(res, 400, { code: "bad_request", error: "malformed url" });
+          return;
+        }
+        collectBinary(
+          req,
+          BENCH_UPLOAD_MAX,
+          () => respondJson2(res, 413, { code: "payload_too_large", error: "recording too large" }),
+          (buf) => {
+            void bench.save({
+              place: q.get("place") ?? "",
+              noise: q.get("noise") ?? "other",
+              kind: q.get("kind") ?? "noise",
+              reference: q.get("reference") ?? "",
+              note: q.get("note") ?? "",
+              captureMode: q.get("mode") ?? "chain",
+              pcm: decodePcm16(buf)
+            }).then((item) => respondJson2(res, 200, { item })).catch(
+              (e) => respondJson2(res, 400, {
+                code: "bad_request",
+                error: e instanceof Error ? e.message : "save failed"
+              })
+            );
+          }
+        );
+      }
+    })
+  );
+  ctx.effect(
+    () => ctx.webServer.register({
+      kind: "exact",
+      path: `${base}/bench/analyze`,
+      handler: (req, res) => {
+        if (benchGuard(req, res, "POST")) return;
+        if (!limiter.hit("bench:analyze", 12, 6e4)) {
+          respondJson2(res, 429, { code: "rate_limited", error: "rate limited" });
+          return;
+        }
+        const q = benchQuery(req);
+        if (!q) {
+          respondJson2(res, 400, { code: "bad_request", error: "malformed url" });
+          return;
+        }
+        const id = q.get("id") ?? "";
+        const paceRaw = q.get("pace");
+        const paceMs = paceRaw === null ? void 0 : Math.max(0, Math.min(2e3, Number(paceRaw) || 0));
+        void bench.analyze(id, paceMs === void 0 ? {} : { paceMs }).then((r) => {
+          if (r.busy) {
+            respondJson2(res, 429, { code: "rate_limited", error: "another analysis is running" });
+            return;
+          }
+          if (!r.started) {
+            respondJson2(res, 404, { code: "bad_request", error: "unknown recording id" });
+            return;
+          }
+          respondJson2(res, 200, { started: true, jobs: bench.jobs() });
+        }).catch(() => respondJson2(res, 500, { code: "internal", error: "analyze failed" }));
+      }
+    })
+  );
+  ctx.effect(
+    () => ctx.webServer.register({
+      kind: "exact",
+      path: `${base}/bench/audio`,
+      handler: (req, res) => {
+        if (benchGuard(req, res, "GET")) return;
+        const q = benchQuery(req);
+        if (!q) {
+          respondJson2(res, 400, { code: "bad_request", error: "malformed url" });
+          return;
+        }
+        void bench.readWav(q.get("id") ?? "").then((data) => {
+          if (!data) {
+            respondJson2(res, 404, { code: "bad_request", error: "unknown recording id" });
+            return;
+          }
+          res.writeHead(200, {
+            "content-type": "audio/wav",
+            "content-length": String(data.length),
+            "cache-control": "no-store"
+          });
+          res.end(data);
+        }).catch(() => respondJson2(res, 500, { code: "internal", error: "read failed" }));
+      }
+    })
+  );
+  ctx.effect(
+    () => ctx.webServer.register({
+      kind: "exact",
+      path: `${base}/bench/delete`,
+      handler: (req, res) => {
+        if (benchGuard(req, res, "POST")) return;
+        if (!limiter.hit("bench:delete", 60, 6e4)) {
+          respondJson2(res, 429, { code: "rate_limited", error: "rate limited" });
+          return;
+        }
+        const q = benchQuery(req);
+        if (!q) {
+          respondJson2(res, 400, { code: "bad_request", error: "malformed url" });
+          return;
+        }
+        void bench.remove(q.get("id") ?? "").then((ok) => respondJson2(res, 200, { ok })).catch(() => respondJson2(res, 500, { code: "internal", error: "delete failed" }));
       }
     })
   );

@@ -87,6 +87,7 @@ function takeStashedSessionDraft(sessionId: string): string | null {
 const INT_CONFIRM_FRAMES: Record<0 | 1 | 2, number> = { 0: 3, 1: 2, 2: 1 }
 
 import { VoiceSettingsCard } from './settings-form.tsx'
+import { BenchGlyph, VoiceBenchPage } from './bench-view.tsx'
 import { createHttpScope } from './settings-http-scope.ts'
 import { takeOnceHint } from './once-hint.ts'
 
@@ -700,6 +701,30 @@ export function apply(ctx: any): void {
         props?.view === 'summary'
           ? React.createElement('span', null, t('settingsCardDesc'))
           : React.createElement(VoiceSettingsCard, { scope }),
+    ),
+  )
+
+  // 试验场（环境噪声 / 串音现场测量）：左侧栏一项 + 一个 keyed 主页面。
+  //
+  // 为什么放侧栏而不是设置卡：它是一个**干活的地方**（录音、看表、跨场所对比），
+  // 不是一次性旋钮；塞进设置卡会让测量过程每次都翻两层菜单。key 必须与
+  // sidebar.panellist 的 id 一致——宿主按 key 选主页面（layout 拒绝未注册的 key）。
+  // order 取 40：排在 gantt(20)/today(19) 这些任务面之后，属于工具类入口。
+  ctx.slots.inject('sidebar.panellist', () =>
+    ctx.slots.register(
+      {
+        name: 'sidebar.panellist',
+        id: 'voice-bench',
+        order: 40,
+        label: () => t('benchNav'),
+      },
+      BenchGlyph,
+    ),
+  )
+  ctx.slots.inject('main', () =>
+    ctx.slots.register(
+      { name: 'main', key: 'voice-bench' },
+      () => React.createElement(VoiceBenchPage),
     ),
   )
 }

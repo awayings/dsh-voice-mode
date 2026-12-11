@@ -103,7 +103,7 @@ t('所有 descXxx 引用都在词典（漏 = 行下显示键名）', () => {
 // ── 所有 t()/tr()/tk() 字面量键存在 ───────────────────────────────────────────
 console.log('词典键引用')
 t('client / settings-form / voice-labels / error-text / i18n 中 t()/tr()/tk() 的字面量键都存在', () => {
-  const files = ['client.tsx', 'settings-form.tsx', 'voice-labels.ts', 'error-text.ts', 'i18n.ts']
+  const files = ['client.tsx', 'settings-form.tsx', 'bench-view.tsx', 'voice-labels.ts', 'error-text.ts', 'i18n.ts']
   const bad = []
   for (const f of files) {
     const src = read(f)
@@ -283,6 +283,7 @@ const CJK_EXEMPT = {
   'prompts.ts': '中文提示词（发往模型的固定文案）',
   'tts-vits-worker.ts': '替换串里的中文顿号',
   'fixture-recorder.ts': '开发者录制工具（中文标注）',
+  'bench-samples.ts': '试验场跟读文本样本（运行时数据）',
 }
 t('其余源文件默认零中文字面量（豁免仅限数据/提示词/开发者工具）', () => {
   const files = readdirSync(join(root, 'src')).filter((f) => /\.tsx?$/.test(f))
